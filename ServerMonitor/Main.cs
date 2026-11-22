@@ -1,6 +1,8 @@
 using Google.Protobuf.WellKnownTypes;
+using MQTTnet;
 using MySql.Data.MySqlClient;
 using System.Net;
+using System.Text;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
 using static System.Net.Mime.MediaTypeNames;
 
@@ -18,6 +20,35 @@ namespace ServerMonitor
         string checkString;
         List<decimal> cpuvalues = new List<decimal>();
         List<decimal> hdvalues = new List<decimal>();
+
+        private IMqttClient mqttClient;
+
+        private async Task StartMqttAsync()
+        {
+            var factory = new MqttClientFactory();
+            mqttClient = factory.CreateMqttClient();
+
+            mqttClient.ApplicationMessageReceivedAsync += e =>
+            {
+                string topic = e.ApplicationMessage.Topic;
+                string message = Encoding.UTF8.GetString(e.ApplicationMessage.Payload);
+
+                BeginInvoke(() =>
+                {
+                    labelStatus.Text = message;
+                });
+
+                return Task.CompletedTask;
+            };
+
+            var options = new MqttClientOptionsBuilder()
+                .WithTcpServer("192.168.0.153", 1883)
+                .Build();
+
+            await mqttClient.ConnectAsync(options);
+
+            await mqttClient.SubscribeAsync("tempdata");
+        }
         void showTable(string checkString)
         {
 
@@ -86,10 +117,11 @@ namespace ServerMonitor
             about.ShowDialog();
         }
 
-        private void FormMain_Load(object sender, EventArgs e)
+        private async void FormMain_Load(object sender, EventArgs e)
         {
             checkString = "select * from statusinfo";
             showTable(checkString);
+            await StartMqttAsync();
         }
 
         private void tableManagerToolStripMenuItem_Click(object sender, EventArgs e)
@@ -100,9 +132,6 @@ namespace ServerMonitor
 
         private void backupDataToTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
-
-
-
             string addTable, checkString2;
 
             DialogResult dialogResult = MessageBox.Show("Are you sure that you want to create table bases on current data?", "File Storage", MessageBoxButtons.YesNo);
@@ -130,6 +159,12 @@ namespace ServerMonitor
         {
             FormUpdatedevice updatedevice = new FormUpdatedevice();
             updatedevice.ShowDialog();
+        }
+
+        private void systemInfoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormSysteminfo systeminfo = new FormSysteminfo();
+            systeminfo.ShowDialog();
         }
     }
 }

@@ -34,7 +34,7 @@ namespace ServerMonitor
                 pictureBoxStatus.Image = Image.FromFile("Pictures\\green.png");
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh admin@filestorage /home/admin/serverstatus/checkupdates.sh";
+                startInfo.Arguments = "/C ssh admin@filestorage /home/admin/servermonitor/checkupdates.sh";
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                 startInfo.UseShellExecute = false;
                 startInfo.RedirectStandardOutput = true;
@@ -82,7 +82,7 @@ namespace ServerMonitor
                 buttonUpdate.Enabled = false;
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh admin@filestorage sudo /home/admin/serverstatus/updatesystem.sh & pause";
+                startInfo.Arguments = "/C ssh admin@filestorage sudo /home/admin/servermonitor/updatesystem.sh & pause";
                 startInfo.WindowStyle = ProcessWindowStyle.Normal;
 
                 using (Process process = new Process())

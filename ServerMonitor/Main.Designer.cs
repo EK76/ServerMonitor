@@ -37,20 +37,21 @@
             saveDataToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem2 = new ToolStripMenuItem();
             exitToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem1 = new ToolStripMenuItem();
+            allDaysToolStripMenuItem = new ToolStripMenuItem();
+            chooseDayToolStripMenuItem = new ToolStripMenuItem();
             toolsToolStripMenuItem = new ToolStripMenuItem();
             controlSsrverToolStripMenuItem = new ToolStripMenuItem();
             updateServerToolStripMenuItem = new ToolStripMenuItem();
             shutdownServerToolStripMenuItem = new ToolStripMenuItem();
             backupDataToTableToolStripMenuItem = new ToolStripMenuItem();
             tableManagerToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem1 = new ToolStripMenuItem();
-            allDaysToolStripMenuItem = new ToolStripMenuItem();
-            chooseDayToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutServerMonitorToolStripMenuItem = new ToolStripMenuItem();
             labelStatus = new Label();
             listBoxInfo = new ListBox();
             chartTempView = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            systemInfoToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartTempView).BeginInit();
             SuspendLayout();
@@ -91,9 +92,28 @@
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
+            // toolStripMenuItem1
+            // 
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { allDaysToolStripMenuItem, chooseDayToolStripMenuItem });
+            toolStripMenuItem1.Name = "toolStripMenuItem1";
+            toolStripMenuItem1.Size = new Size(44, 20);
+            toolStripMenuItem1.Text = "View";
+            // 
+            // allDaysToolStripMenuItem
+            // 
+            allDaysToolStripMenuItem.Name = "allDaysToolStripMenuItem";
+            allDaysToolStripMenuItem.Size = new Size(180, 22);
+            allDaysToolStripMenuItem.Text = "All Days";
+            // 
+            // chooseDayToolStripMenuItem
+            // 
+            chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
+            chooseDayToolStripMenuItem.Size = new Size(180, 22);
+            chooseDayToolStripMenuItem.Text = "Choose Day";
+            // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { controlSsrverToolStripMenuItem, backupDataToTableToolStripMenuItem, tableManagerToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { controlSsrverToolStripMenuItem, backupDataToTableToolStripMenuItem, tableManagerToolStripMenuItem, systemInfoToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new Size(47, 20);
             toolsToolStripMenuItem.Text = "Tools";
@@ -108,14 +128,14 @@
             // updateServerToolStripMenuItem
             // 
             updateServerToolStripMenuItem.Name = "updateServerToolStripMenuItem";
-            updateServerToolStripMenuItem.Size = new Size(180, 22);
+            updateServerToolStripMenuItem.Size = new Size(163, 22);
             updateServerToolStripMenuItem.Text = "Update Server";
             updateServerToolStripMenuItem.Click += updateServerToolStripMenuItem_Click;
             // 
             // shutdownServerToolStripMenuItem
             // 
             shutdownServerToolStripMenuItem.Name = "shutdownServerToolStripMenuItem";
-            shutdownServerToolStripMenuItem.Size = new Size(180, 22);
+            shutdownServerToolStripMenuItem.Size = new Size(163, 22);
             shutdownServerToolStripMenuItem.Text = "Shutdown Server";
             // 
             // backupDataToTableToolStripMenuItem
@@ -131,25 +151,6 @@
             tableManagerToolStripMenuItem.Size = new Size(187, 22);
             tableManagerToolStripMenuItem.Text = "Table Manager";
             tableManagerToolStripMenuItem.Click += tableManagerToolStripMenuItem_Click;
-            // 
-            // toolStripMenuItem1
-            // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { allDaysToolStripMenuItem, chooseDayToolStripMenuItem });
-            toolStripMenuItem1.Name = "toolStripMenuItem1";
-            toolStripMenuItem1.Size = new Size(44, 20);
-            toolStripMenuItem1.Text = "View";
-            // 
-            // allDaysToolStripMenuItem
-            // 
-            allDaysToolStripMenuItem.Name = "allDaysToolStripMenuItem";
-            allDaysToolStripMenuItem.Size = new Size(137, 22);
-            allDaysToolStripMenuItem.Text = "All Days";
-            // 
-            // chooseDayToolStripMenuItem
-            // 
-            chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(137, 22);
-            chooseDayToolStripMenuItem.Text = "Choose Day";
             // 
             // helpToolStripMenuItem
             // 
@@ -210,6 +211,13 @@
             chartTempView.TabIndex = 3;
             chartTempView.Text = "chart1";
             // 
+            // systemInfoToolStripMenuItem
+            // 
+            systemInfoToolStripMenuItem.Name = "systemInfoToolStripMenuItem";
+            systemInfoToolStripMenuItem.Size = new Size(187, 22);
+            systemInfoToolStripMenuItem.Text = "System Info";
+            systemInfoToolStripMenuItem.Click += systemInfoToolStripMenuItem_Click;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 17F);
@@ -256,5 +264,6 @@
         private ToolStripMenuItem tableManagerToolStripMenuItem;
         private ToolStripMenuItem allDaysToolStripMenuItem;
         private ToolStripMenuItem chooseDayToolStripMenuItem;
+        private ToolStripMenuItem systemInfoToolStripMenuItem;
     }
 }
