@@ -5,6 +5,7 @@ using System.Net;
 using System.Text;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
 using static System.Net.Mime.MediaTypeNames;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ServerMonitor
 {
@@ -17,7 +18,7 @@ namespace ServerMonitor
         public static string connString = "SERVER = filestorage; DATABASE = serverstatus; UID = adminuser; PASSWORD =Test0880!;";
         int addPoint;
 
-        string checkString;
+        string checkString, checkString2;
         List<decimal> cpuvalues = new List<decimal>();
         List<decimal> hdvalues = new List<decimal>();
 
@@ -36,6 +37,8 @@ namespace ServerMonitor
                 BeginInvoke(() =>
                 {
                     labelStatus.Text = message;
+                    message = message.Substring(5);
+                    notifyIcon1.Text = message;
                 });
 
                 return Task.CompletedTask;
@@ -59,7 +62,6 @@ namespace ServerMonitor
             hdvalues.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
             conn.Open();
-            checkString = "select * from statusinfo order by datecreated desc";
             MySqlCommand command2 = new MySqlCommand(checkString, conn);
             MySqlDataReader reader2 = command2.ExecuteReader();
             while (reader2.Read())
@@ -75,12 +77,13 @@ namespace ServerMonitor
                 hdvalues.Add(reader2.GetDecimal("hdtemp"));
             }
             conn.Close();
-            //  toolStripStatusLabelRows.Text = "Number of rows: " + counterItems.ToString();
+
             if (counterItems == 0)
             {
                 MessageBox.Show("The search gave no result!", "Ken's Sensor Devicecle.");
             }
-
+            chartTempView.Series[0].Points.Clear();
+            chartTempView.Series[1].Points.Clear();
             chartTempView.ChartAreas["ChartArea1"].AxisX.LabelStyle.Enabled = false;
 
             addPoint = 0;
@@ -106,6 +109,20 @@ namespace ServerMonitor
             chartTempView.Series[1].LegendText = "HD";
         }
 
+        void showDate(string checkString2)
+        {
+            MySqlConnection conn = new MySqlConnection(connString);
+            conn.Open();
+            MySqlCommand command = new MySqlCommand(checkString2, conn);
+            MySqlDataReader reader = command.ExecuteReader();
+            while (reader.Read())
+            {
+                chooseDaytoolStripComboBox.Items.Add(reader.GetDateTime("showdate").ToString());
+            }
+            conn.Close();
+        }
+
+
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Close();
@@ -119,8 +136,10 @@ namespace ServerMonitor
 
         private async void FormMain_Load(object sender, EventArgs e)
         {
-            checkString = "select * from statusinfo";
+            checkString = "select * from (select * from statusinfo order by datecreated desc limit 24) as sub order by datecreated asc;";
             showTable(checkString);
+            checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
+            showDate(checkString2);
             await StartMqttAsync();
         }
 
@@ -166,5 +185,41 @@ namespace ServerMonitor
             FormSysteminfo systeminfo = new FormSysteminfo();
             systeminfo.ShowDialog();
         }
+
+        private void FormMain_Resize(object sender, EventArgs e)
+        {
+            if (this.WindowState == FormWindowState.Minimized)
+            {
+                Hide();
+                notifyIcon1.Visible = true;
+            }
+        }
+
+        private void notifyIcon1_Click(object sender, EventArgs e)
+        {
+            Show();
+            this.WindowState = FormWindowState.Normal;
+            notifyIcon1.Visible = false;
+        }
+
+        private void defaultToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            checkString = "select * from (select * from statusinfo order by datecreated desc limit 24) as sub order by datecreated asc;";
+            showTable(checkString);
+            labelShowValue.Text = "The default is choosen.";
+            chooseDaytoolStripComboBox.Text = "";
+        }
+
+        private void chooseDaytoolStripComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            DateTime convertDay;
+            string convertDay2;
+            convertDay = DateTime.Parse(chooseDaytoolStripComboBox.Text);
+            convertDay2 = convertDay.ToString("yyyy-MM-dd");
+            checkString = "select * from statusinfo where datecreated like '%" + convertDay2 + "%'";
+            labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + "is choosen.";
+            showTable(checkString);
+        }
+        
     }
 }
