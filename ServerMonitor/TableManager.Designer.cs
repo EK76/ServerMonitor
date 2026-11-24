@@ -35,16 +35,18 @@
             // 
             // buttonDelete
             // 
-            buttonDelete.Location = new Point(168, 539);
+            buttonDelete.Enabled = false;
+            buttonDelete.Location = new Point(164, 542);
             buttonDelete.Name = "buttonDelete";
             buttonDelete.Size = new Size(75, 23);
             buttonDelete.TabIndex = 0;
             buttonDelete.Text = "Delete";
             buttonDelete.UseVisualStyleBackColor = true;
+            buttonDelete.Click += buttonDelete_Click;
             // 
             // buttonClose
             // 
-            buttonClose.Location = new Point(263, 539);
+            buttonClose.Location = new Point(259, 542);
             buttonClose.Name = "buttonClose";
             buttonClose.Size = new Size(75, 23);
             buttonClose.TabIndex = 1;
@@ -56,11 +58,13 @@
             // 
             listBoxTables.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             listBoxTables.FormattingEnabled = true;
-            listBoxTables.Location = new Point(8, 27);
-            listBoxTables.MultiColumn = true;
+            listBoxTables.Location = new Point(8, 12);
             listBoxTables.Name = "listBoxTables";
-            listBoxTables.Size = new Size(330, 484);
+            listBoxTables.SelectionMode = SelectionMode.MultiExtended;
+            listBoxTables.Size = new Size(330, 524);
             listBoxTables.TabIndex = 2;
+            listBoxTables.Click += listBoxTables_Click;
+            listBoxTables.Leave += listBoxTables_Leave;
             // 
             // FormTableManager
             // 

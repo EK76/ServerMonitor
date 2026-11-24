@@ -37,15 +37,18 @@
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
             saveDataToolStripMenuItem = new ToolStripMenuItem();
-            toolStripMenuItem2 = new ToolStripMenuItem();
+            openTabletoolStripMenuItem = new ToolStripMenuItem();
             exitToolStripMenuItem = new ToolStripMenuItem();
             toolStripMenuItem1 = new ToolStripMenuItem();
             defaultToolStripMenuItem = new ToolStripMenuItem();
             chooseDayToolStripMenuItem = new ToolStripMenuItem();
             chooseDaytoolStripComboBox = new ToolStripComboBox();
+            viewLogsToolStripMenuItem = new ToolStripMenuItem();
             toolsToolStripMenuItem = new ToolStripMenuItem();
             controlSsrverToolStripMenuItem = new ToolStripMenuItem();
             updateServerToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem2 = new ToolStripSeparator();
+            rebootServerToolStripMenuItem = new ToolStripMenuItem();
             shutdownServerToolStripMenuItem = new ToolStripMenuItem();
             backupDataToTableToolStripMenuItem = new ToolStripMenuItem();
             tableManagerToolStripMenuItem = new ToolStripMenuItem();
@@ -73,7 +76,7 @@
             // 
             // fileToolStripMenuItem
             // 
-            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { saveDataToolStripMenuItem, toolStripMenuItem2, exitToolStripMenuItem });
+            fileToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { saveDataToolStripMenuItem, openTabletoolStripMenuItem, exitToolStripMenuItem });
             fileToolStripMenuItem.Name = "fileToolStripMenuItem";
             fileToolStripMenuItem.Size = new Size(37, 20);
             fileToolStripMenuItem.Text = "File";
@@ -81,25 +84,26 @@
             // saveDataToolStripMenuItem
             // 
             saveDataToolStripMenuItem.Name = "saveDataToolStripMenuItem";
-            saveDataToolStripMenuItem.Size = new Size(134, 22);
+            saveDataToolStripMenuItem.Size = new Size(180, 22);
             saveDataToolStripMenuItem.Text = "Save Data";
             // 
-            // toolStripMenuItem2
+            // openTabletoolStripMenuItem
             // 
-            toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(134, 22);
-            toolStripMenuItem2.Text = "Open Table";
+            openTabletoolStripMenuItem.Name = "openTabletoolStripMenuItem";
+            openTabletoolStripMenuItem.Size = new Size(180, 22);
+            openTabletoolStripMenuItem.Text = "Open Table";
+            openTabletoolStripMenuItem.SelectedChanged += openTabletoolStripMenuItem_SelectedChanged;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(134, 22);
+            exitToolStripMenuItem.Size = new Size(180, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { defaultToolStripMenuItem, chooseDayToolStripMenuItem });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { defaultToolStripMenuItem, chooseDayToolStripMenuItem, viewLogsToolStripMenuItem });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new Size(44, 20);
             toolStripMenuItem1.Text = "View";
@@ -107,7 +111,7 @@
             // defaultToolStripMenuItem
             // 
             defaultToolStripMenuItem.Name = "defaultToolStripMenuItem";
-            defaultToolStripMenuItem.Size = new Size(180, 22);
+            defaultToolStripMenuItem.Size = new Size(137, 22);
             defaultToolStripMenuItem.Text = "Default";
             defaultToolStripMenuItem.Click += defaultToolStripMenuItem_Click;
             // 
@@ -115,7 +119,7 @@
             // 
             chooseDayToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { chooseDaytoolStripComboBox });
             chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(180, 22);
+            chooseDayToolStripMenuItem.Size = new Size(137, 22);
             chooseDayToolStripMenuItem.Text = "Choose Day";
             // 
             // chooseDaytoolStripComboBox
@@ -123,6 +127,13 @@
             chooseDaytoolStripComboBox.Name = "chooseDaytoolStripComboBox";
             chooseDaytoolStripComboBox.Size = new Size(121, 23);
             chooseDaytoolStripComboBox.SelectedIndexChanged += chooseDaytoolStripComboBox_SelectedIndexChanged;
+            // 
+            // viewLogsToolStripMenuItem
+            // 
+            viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
+            viewLogsToolStripMenuItem.Size = new Size(137, 22);
+            viewLogsToolStripMenuItem.Text = "View Logs";
+            viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
             // 
             // toolsToolStripMenuItem
             // 
@@ -133,7 +144,7 @@
             // 
             // controlSsrverToolStripMenuItem
             // 
-            controlSsrverToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { updateServerToolStripMenuItem, shutdownServerToolStripMenuItem });
+            controlSsrverToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { updateServerToolStripMenuItem, toolStripMenuItem2, rebootServerToolStripMenuItem, shutdownServerToolStripMenuItem });
             controlSsrverToolStripMenuItem.Name = "controlSsrverToolStripMenuItem";
             controlSsrverToolStripMenuItem.Size = new Size(187, 22);
             controlSsrverToolStripMenuItem.Text = "Control Ssrver";
@@ -144,6 +155,17 @@
             updateServerToolStripMenuItem.Size = new Size(163, 22);
             updateServerToolStripMenuItem.Text = "Update Server";
             updateServerToolStripMenuItem.Click += updateServerToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem2
+            // 
+            toolStripMenuItem2.Name = "toolStripMenuItem2";
+            toolStripMenuItem2.Size = new Size(160, 6);
+            // 
+            // rebootServerToolStripMenuItem
+            // 
+            rebootServerToolStripMenuItem.Name = "rebootServerToolStripMenuItem";
+            rebootServerToolStripMenuItem.Size = new Size(163, 22);
+            rebootServerToolStripMenuItem.Text = "Reboot Server";
             // 
             // shutdownServerToolStripMenuItem
             // 
@@ -292,7 +314,7 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart chartTempView;
         private ToolStripMenuItem backupDataToTableToolStripMenuItem;
         private ToolStripMenuItem toolStripMenuItem1;
-        private ToolStripMenuItem toolStripMenuItem2;
+        private ToolStripMenuItem openTabletoolStripMenuItem;
         private ToolStripMenuItem tableManagerToolStripMenuItem;
         private ToolStripMenuItem defaultToolStripMenuItem;
         private ToolStripMenuItem chooseDayToolStripMenuItem;
@@ -300,5 +322,8 @@
         private NotifyIcon notifyIcon1;
         private ToolStripComboBox chooseDaytoolStripComboBox;
         private Label labelShowValue;
+        private ToolStripMenuItem viewLogsToolStripMenuItem;
+        private ToolStripMenuItem rebootServerToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem2;
     }
 }

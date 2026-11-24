@@ -27,14 +27,54 @@ namespace ServerMonitor
             listBoxTables.Items.Clear();
             MySqlConnection conn = new MySqlConnection(FormMain.connString);
             conn.Open();
-            checkString = "select table_name as listtables from information_schema.tables where table_schema = DATABASE() and table_name like 'table%';";
+            checkString = "show tables where Tables_in_serverstatus like '%table%';";
             MySqlCommand command = new MySqlCommand(checkString, conn);
             MySqlDataReader reader = command.ExecuteReader();
             while (reader.Read())
             {
-                listBoxTables.Items.Add(reader.GetString("listtables"));
+                listBoxTables.Items.Add(reader.GetString("Tables_in_serverstatus"));
+            }
+            conn.Close();
+        }
+
+        private void listBoxTables_Click(object sender, EventArgs e)
+        {
+            buttonDelete.Enabled = listBoxTables.SelectedItems.Count > 0;
+        }
+
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            // MessageBox.Show("Are you sure that  you want to delete the selected tables?");
+            DialogResult dialogResult = MessageBox.Show("Are you sure that  you want to delete the selected tables?", "Server Monitor", MessageBoxButtons.YesNo);
+            MySqlConnection conn = new MySqlConnection(FormMain.connString);
+            if (dialogResult == DialogResult.Yes)
+            {
+                foreach (var deleteTable in listBoxTables.SelectedItems)
+                {
+                    conn.Open();
+                    checkString = "drop table " + deleteTable;
+                    MySqlCommand command = new MySqlCommand(checkString, conn);
+                    MySqlDataReader reader = command.ExecuteReader();
+                    conn.Close();
+                }
+                listBoxTables.Items.Clear();
+                conn.Open();
+                checkString = "show tables where Tables_in_serverstatus like '%tempdata%';";
+                MySqlCommand command2 = new MySqlCommand(checkString, conn);
+                MySqlDataReader reader2 = command2.ExecuteReader();
+                while (reader2.Read())
+                {
+                    listBoxTables.Items.Add(reader2.GetString("Tables_in_serverstatus"));
+                }
+                conn.Close();
+                buttonDelete.Enabled = false;
             }
 
+        }
+
+        private void listBoxTables_Leave(object sender, EventArgs e)
+        {
+            // buttonDelete.Enabled = false;
         }
     }
 }

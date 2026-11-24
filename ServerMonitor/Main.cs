@@ -1,6 +1,7 @@
 using Google.Protobuf.WellKnownTypes;
 using MQTTnet;
 using MySql.Data.MySqlClient;
+using MySqlX.XDevAPI.Relational;
 using System.Net;
 using System.Text;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
@@ -152,24 +153,41 @@ namespace ServerMonitor
         private void backupDataToTableToolStripMenuItem_Click(object sender, EventArgs e)
         {
             string addTable, checkString2;
+            int checkAmount;
+            MySqlConnection conn = new MySqlConnection(connString);
+
+            conn.Open();
+            checkString2 = "select count(*) as 'numbers' from information_schema.TABLES where TABLE_SCHEMA='serverstatus'";
+            MySqlCommand command = new MySqlCommand(checkString2, conn);
+            MySqlDataReader reader = command.ExecuteReader();
+            reader.Read();
+            checkAmount = reader.GetInt32("numbers");
+            conn.Close();
 
             DialogResult dialogResult = MessageBox.Show("Are you sure that you want to create table bases on current data?", "File Storage", MessageBoxButtons.YesNo);
             if (dialogResult == DialogResult.Yes)
             {
-                addTable = "table_" + DateTime.Now.ToString("MM_dd_yyyy_HH_mm_ss");
-                MySqlConnection conn = new MySqlConnection(connString);
-                conn.Open();
-                checkString2 = "create table " + addTable + " like statusinfo;";
-                MySqlCommand command = new MySqlCommand(checkString2, conn);
-                MySqlDataReader reader = command.ExecuteReader();
-                conn.Close();
+                if (checkAmount < 5)
+                {
+                    addTable = "tempdata_" + DateTime.Now.ToString("MM_dd_yyyy_HH_mm_ss");
 
-                conn.Open();
-                checkString2 = "insert into " + addTable + " " + checkString;
-                MySqlCommand command2 = new MySqlCommand(checkString2, conn);
-                MySqlDataReader reader2 = command2.ExecuteReader();
-                conn.Close();
-                MessageBox.Show("Table " + addTable + " was created.");
+                    conn.Open();
+                    checkString2 = "create table " + addTable + " like statusinfo;";
+                    MySqlCommand command2 = new MySqlCommand(checkString2, conn);
+                    MySqlDataReader reader2 = command2.ExecuteReader();
+                    conn.Close();
+
+                    conn.Open();
+                    checkString2 = "insert into " + addTable + " " + checkString;
+                    MySqlCommand command3 = new MySqlCommand(checkString2, conn);
+                    MySqlDataReader reader3 = command3.ExecuteReader();
+                    conn.Close();
+                    MessageBox.Show("Table " + addTable + " was created.");
+                }
+                else
+                {
+                    MessageBox.Show("You have reach allowed amount of backupped tables (10).");
+                }
             }
 
         }
@@ -220,6 +238,15 @@ namespace ServerMonitor
             labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + "is choosen.";
             showTable(checkString);
         }
-        
+
+        private void openTabletoolStripMenuItem_SelectedChanged(object sender, EventArgs e)
+        {
+
+        }
+        private void viewLogsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormLogs viewlogs = new FormLogs();
+            viewlogs.ShowDialog();
+        }
     }
 }
