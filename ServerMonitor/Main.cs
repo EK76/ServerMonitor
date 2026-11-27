@@ -1,11 +1,16 @@
+using Google.Protobuf.Collections;
 using Google.Protobuf.WellKnownTypes;
 using MQTTnet;
 using MySql.Data.MySqlClient;
+using MySqlX.XDevAPI.Common;
 using MySqlX.XDevAPI.Relational;
+using System.Diagnostics;
 using System.Net;
 using System.Text;
+using System.Windows.Forms.DataVisualization.Charting;
 using static System.ComponentModel.Design.ObjectSelectorEditor;
 using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.Marshalling.IIUnknownCacheStrategy;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace ServerMonitor
@@ -17,12 +22,14 @@ namespace ServerMonitor
             InitializeComponent();
         }
         public static string connString = "SERVER = filestorage; DATABASE = serverstatus; UID = adminuser; PASSWORD =Test0880!;";
-        int addPoint;
+        int addPoint, point;
 
-        string checkString, checkString2;
+        public static string checkString;
+        string checkString2;
         List<decimal> cpuvalues = new List<decimal>();
         List<decimal> hdvalues = new List<decimal>();
-
+        List<string> datevalues = new List<string>();
+        MySqlConnection conn = new MySqlConnection(connString);
         private IMqttClient mqttClient;
 
         private async Task StartMqttAsync()
@@ -61,6 +68,7 @@ namespace ServerMonitor
 
             cpuvalues.Clear();
             hdvalues.Clear();
+            datevalues.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
             conn.Open();
             MySqlCommand command2 = new MySqlCommand(checkString, conn);
@@ -68,14 +76,9 @@ namespace ServerMonitor
             while (reader2.Read())
             {
                 counterItems++;
-
-                if (counterItems == 1)
-                {
-                    listBoxInfo.Items.Clear();
-                }
-                listBoxInfo.Items.Add($"CPU temp: {reader2.GetDecimal("cputemp").ToString() + " °C"} {"HD temp:  " + reader2.GetDecimal("hdtemp").ToString() + " °C "} {reader2.GetDateTime("datecreated").ToString("dd-MM-yyyy HH:mm")}");
                 cpuvalues.Add(reader2.GetDecimal("cputemp"));
                 hdvalues.Add(reader2.GetDecimal("hdtemp"));
+                datevalues.Add(reader2.GetDateTime("datecreated").ToString());
             }
             conn.Close();
 
@@ -102,27 +105,30 @@ namespace ServerMonitor
                 addPoint++;
                 lastValue++;
             }
-
+            chartTempView.ChartAreas[0].AxisY.Title = "Temperatur °C";
             chartTempView.ChartAreas[0].AxisY.Minimum = 0;
             chartTempView.ChartAreas[0].AxisY.Maximum = 100;
-            chartTempView.ChartAreas["ChartArea1"].AxisX.Maximum = lastValue - 1;
-            chartTempView.Series[0].LegendText = "CPU";
-            chartTempView.Series[1].LegendText = "HD";
+            chartTempView.ChartAreas[0].AxisY.Interval = 10;
+            chartTempView.ChartAreas[0].AxisY.MinorGrid.Interval = chartTempView.ChartAreas[0].AxisY.Interval / 2;
+            chartTempView.ChartAreas[0].AxisX.Enabled = AxisEnabled.False;
+            labelMedium.Text = "Medium value CPU temp: " + Math.Round(cpuvalues.Average(), 1) + " °C HD temp: " + Math.Round(hdvalues.Average(), 1) + " °C";
+            labelMin.Text = "Min value CPU temp: " + cpuvalues.Min() + " °C HD temp: " + hdvalues.Min() + " °C";
+            labelMax.Text = "Max value: CPU temp: " + cpuvalues.Max() + " °C HD temp: " + hdvalues.Min() + " °C";
         }
 
         void showDate(string checkString2)
         {
+            chooseDaytoolStripComboBox.Items.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
             conn.Open();
             MySqlCommand command = new MySqlCommand(checkString2, conn);
             MySqlDataReader reader = command.ExecuteReader();
             while (reader.Read())
             {
-                chooseDaytoolStripComboBox.Items.Add(reader.GetDateTime("showdate").ToString());
+                chooseDaytoolStripComboBox.Items.Add(reader.GetDateTime("showdate").ToString("yyyy-MM-dd"));
             }
             conn.Close();
         }
-
 
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -157,39 +163,22 @@ namespace ServerMonitor
             MySqlConnection conn = new MySqlConnection(connString);
 
             conn.Open();
-            checkString2 = "select count(*) as 'numbers' from information_schema.TABLES where TABLE_SCHEMA='serverstatus'";
+            checkString2 = "select count(*) as 'numbers' from information_schema.TABLES where TABLE_SCHEMA='serverstatus' and TABLE_NAME not in ('statusinfo', 'systemlogs');";
             MySqlCommand command = new MySqlCommand(checkString2, conn);
             MySqlDataReader reader = command.ExecuteReader();
             reader.Read();
             checkAmount = reader.GetInt32("numbers");
             conn.Close();
 
-            DialogResult dialogResult = MessageBox.Show("Are you sure that you want to create table bases on current data?", "File Storage", MessageBoxButtons.YesNo);
-            if (dialogResult == DialogResult.Yes)
+            if (checkAmount < 5)
             {
-                if (checkAmount < 5)
-                {
-                    addTable = "tempdata_" + DateTime.Now.ToString("MM_dd_yyyy_HH_mm_ss");
-
-                    conn.Open();
-                    checkString2 = "create table " + addTable + " like statusinfo;";
-                    MySqlCommand command2 = new MySqlCommand(checkString2, conn);
-                    MySqlDataReader reader2 = command2.ExecuteReader();
-                    conn.Close();
-
-                    conn.Open();
-                    checkString2 = "insert into " + addTable + " " + checkString;
-                    MySqlCommand command3 = new MySqlCommand(checkString2, conn);
-                    MySqlDataReader reader3 = command3.ExecuteReader();
-                    conn.Close();
-                    MessageBox.Show("Table " + addTable + " was created.");
-                }
-                else
-                {
-                    MessageBox.Show("You have reach allowed amount of backupped tables (10).");
-                }
+                FormCreateTable createtable = new FormCreateTable();
+                createtable.Show();
             }
-
+            else
+            {
+                MessageBox.Show("You have reach allowed amount of backupped tables (10).");
+            }
         }
 
         private void updateServerToolStripMenuItem_Click(object sender, EventArgs e)
@@ -226,6 +215,7 @@ namespace ServerMonitor
             showTable(checkString);
             labelShowValue.Text = "The default is choosen.";
             chooseDaytoolStripComboBox.Text = "";
+            defaultToolStripMenuItem.Enabled = false;
         }
 
         private void chooseDaytoolStripComboBox_SelectedIndexChanged(object sender, EventArgs e)
@@ -235,8 +225,11 @@ namespace ServerMonitor
             convertDay = DateTime.Parse(chooseDaytoolStripComboBox.Text);
             convertDay2 = convertDay.ToString("yyyy-MM-dd");
             checkString = "select * from statusinfo where datecreated like '%" + convertDay2 + "%'";
-            labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + "is choosen.";
+            labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + " is choosen.";
             showTable(checkString);
+            checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
+            showDate(checkString2);
+            defaultToolStripMenuItem.Enabled = true;
         }
 
         private void openTabletoolStripMenuItem_SelectedChanged(object sender, EventArgs e)
@@ -248,5 +241,120 @@ namespace ServerMonitor
             FormLogs viewlogs = new FormLogs();
             viewlogs.ShowDialog();
         }
+
+        private void clearLogsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            DialogResult dialogResult = MessageBox.Show("Are you sure that you want to clear the system logs", "File Storage", MessageBoxButtons.YesNo);
+            if (dialogResult == DialogResult.Yes)
+            {
+                conn.Open();
+                checkString2 = "delete from systemlogs;";
+                MySqlCommand command2 = new MySqlCommand(checkString2, conn);
+                MySqlDataReader reader2 = command2.ExecuteReader();
+                conn.Close();
+                MessageBox.Show("View logs have cleared!");
+            }
+        }
+
+        private void rebootServerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Are you sure that you want to reboot the Filestorage?", "File Storage", MessageBoxButtons.YesNo);
+                if (dialogResult == DialogResult.Yes)
+                {
+                    ProcessStartInfo startInfo = new ProcessStartInfo();
+                    startInfo.FileName = "cmd.exe";
+                    startInfo.Arguments = "/C ssh admin@filestorage sudo reboot";
+                    startInfo.WindowStyle = ProcessWindowStyle.Normal;
+
+                    using (Process process = new Process())
+                    {
+                        process.StartInfo = startInfo;
+                        process.Start();
+                        process.WaitForExit();
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Filestorage server is not working!");
+            }
+        }
+
+
+        private void shutdownServerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Are you sure that you want to shutdown the Filestorage?", "File Storage", MessageBoxButtons.YesNo);
+                if (dialogResult == DialogResult.Yes)
+                {
+                    ProcessStartInfo startInfo = new ProcessStartInfo();
+                    startInfo.FileName = "cmd.exe";
+                    startInfo.Arguments = "/C ssh admin@filestorage sudo shutdown now";
+                    startInfo.WindowStyle = ProcessWindowStyle.Normal;
+
+                    using (Process process = new Process())
+                    {
+                        process.StartInfo = startInfo;
+                        process.Start();
+                        process.WaitForExit();
+                    }
+
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Filestorage server is not working!");
+            }
+        }
+
+        private void restartFileStorageServiceToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                DialogResult dialogResult = MessageBox.Show("Are you sure that you want to restart the Filestorage service?", "File Storage", MessageBoxButtons.YesNo);
+                if (dialogResult == DialogResult.Yes)
+                {
+                    ProcessStartInfo startInfo = new ProcessStartInfo();
+                    startInfo.FileName = "cmd.exe";
+                    startInfo.Arguments = "/C ssh admin@filestorage sudo systemctl restart temperaturestatus.service";
+                    startInfo.WindowStyle = ProcessWindowStyle.Hidden;
+
+                    using (Process process = new Process())
+                    {
+                        process.StartInfo = startInfo;
+                        process.Start();
+                        process.WaitForExit();
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Filestorage server is not working!");
+            }
+        }
+
+        private void chartTempView_GetToolTipText(object sender, ToolTipEventArgs e)
+        {
+            var showValue = chartTempView.HitTest(e.X, e.Y);
+
+            if ((e.HitTestResult.ChartElementType == ChartElementType.DataPoint))
+            {
+
+                var dataPoint = e.HitTestResult.Series.Points[e.HitTestResult.PointIndex];
+                point = showValue.PointIndex;
+                Series activeSeries = e.HitTestResult.Series;
+                e.Text = string.Format("Date: {0}\n" + activeSeries.Name + ": {1} " + "°C", datevalues[(int)dataPoint.XValue], dataPoint.YValues[0]);
+                labelTempshow.Text = string.Format("Date: {0}\n" + activeSeries.Name + ": {1} " + "°C", datevalues[(int)dataPoint.XValue], dataPoint.YValues[0]);
+            }
+            else
+            {
+                labelTempshow.Text = "";
+            }
+        }
     }
 }
+

@@ -31,6 +31,7 @@
             buttonDelete = new Button();
             buttonClose = new Button();
             listBoxTables = new ListBox();
+            labelNumbers = new Label();
             SuspendLayout();
             // 
             // buttonDelete
@@ -66,11 +67,21 @@
             listBoxTables.Click += listBoxTables_Click;
             listBoxTables.Leave += listBoxTables_Leave;
             // 
+            // labelNumbers
+            // 
+            labelNumbers.AutoSize = true;
+            labelNumbers.Location = new Point(3, 548);
+            labelNumbers.Name = "labelNumbers";
+            labelNumbers.Size = new Size(99, 15);
+            labelNumbers.TabIndex = 3;
+            labelNumbers.Text = "Number of rows: ";
+            // 
             // FormTableManager
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(346, 574);
+            Controls.Add(labelNumbers);
             Controls.Add(listBoxTables);
             Controls.Add(buttonClose);
             Controls.Add(buttonDelete);
@@ -82,6 +93,7 @@
             Text = "Server Monitor";
             Load += FormTableManager_Load;
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -98,5 +110,6 @@
         private Button buttonDelete;
         private Button buttonClose;
         private ListBox listBoxTables;
+        private Label labelNumbers;
     }
 }

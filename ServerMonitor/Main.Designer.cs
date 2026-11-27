@@ -50,16 +50,22 @@
             toolStripMenuItem2 = new ToolStripSeparator();
             rebootServerToolStripMenuItem = new ToolStripMenuItem();
             shutdownServerToolStripMenuItem = new ToolStripMenuItem();
+            toolStripMenuItem3 = new ToolStripSeparator();
+            restartFileStorageServiceToolStripMenuItem = new ToolStripMenuItem();
             backupDataToTableToolStripMenuItem = new ToolStripMenuItem();
             tableManagerToolStripMenuItem = new ToolStripMenuItem();
             systemInfoToolStripMenuItem = new ToolStripMenuItem();
+            clearLogsToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             aboutServerMonitorToolStripMenuItem = new ToolStripMenuItem();
             labelStatus = new Label();
-            listBoxInfo = new ListBox();
             chartTempView = new System.Windows.Forms.DataVisualization.Charting.Chart();
             notifyIcon1 = new NotifyIcon(components);
             labelShowValue = new Label();
+            labelMin = new Label();
+            labelMax = new Label();
+            labelMedium = new Label();
+            labelTempshow = new Label();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartTempView).BeginInit();
             SuspendLayout();
@@ -70,7 +76,7 @@
             menuStrip1.Location = new Point(0, 0);
             menuStrip1.Name = "menuStrip1";
             menuStrip1.Padding = new Padding(7, 2, 0, 2);
-            menuStrip1.Size = new Size(1456, 24);
+            menuStrip1.Size = new Size(1533, 24);
             menuStrip1.TabIndex = 0;
             menuStrip1.Text = "menuStrip1";
             // 
@@ -84,20 +90,20 @@
             // saveDataToolStripMenuItem
             // 
             saveDataToolStripMenuItem.Name = "saveDataToolStripMenuItem";
-            saveDataToolStripMenuItem.Size = new Size(180, 22);
+            saveDataToolStripMenuItem.Size = new Size(134, 22);
             saveDataToolStripMenuItem.Text = "Save Data";
             // 
             // openTabletoolStripMenuItem
             // 
             openTabletoolStripMenuItem.Name = "openTabletoolStripMenuItem";
-            openTabletoolStripMenuItem.Size = new Size(180, 22);
+            openTabletoolStripMenuItem.Size = new Size(134, 22);
             openTabletoolStripMenuItem.Text = "Open Table";
             openTabletoolStripMenuItem.SelectedChanged += openTabletoolStripMenuItem_SelectedChanged;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(180, 22);
+            exitToolStripMenuItem.Size = new Size(134, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
@@ -110,8 +116,9 @@
             // 
             // defaultToolStripMenuItem
             // 
+            defaultToolStripMenuItem.Enabled = false;
             defaultToolStripMenuItem.Name = "defaultToolStripMenuItem";
-            defaultToolStripMenuItem.Size = new Size(137, 22);
+            defaultToolStripMenuItem.Size = new Size(180, 22);
             defaultToolStripMenuItem.Text = "Default";
             defaultToolStripMenuItem.Click += defaultToolStripMenuItem_Click;
             // 
@@ -119,7 +126,7 @@
             // 
             chooseDayToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { chooseDaytoolStripComboBox });
             chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(137, 22);
+            chooseDayToolStripMenuItem.Size = new Size(180, 22);
             chooseDayToolStripMenuItem.Text = "Choose Day";
             // 
             // chooseDaytoolStripComboBox
@@ -131,20 +138,20 @@
             // viewLogsToolStripMenuItem
             // 
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
-            viewLogsToolStripMenuItem.Size = new Size(137, 22);
+            viewLogsToolStripMenuItem.Size = new Size(180, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
             viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
             // 
             // toolsToolStripMenuItem
             // 
-            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { controlSsrverToolStripMenuItem, backupDataToTableToolStripMenuItem, tableManagerToolStripMenuItem, systemInfoToolStripMenuItem });
+            toolsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { controlSsrverToolStripMenuItem, backupDataToTableToolStripMenuItem, tableManagerToolStripMenuItem, systemInfoToolStripMenuItem, clearLogsToolStripMenuItem });
             toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
             toolsToolStripMenuItem.Size = new Size(47, 20);
             toolsToolStripMenuItem.Text = "Tools";
             // 
             // controlSsrverToolStripMenuItem
             // 
-            controlSsrverToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { updateServerToolStripMenuItem, toolStripMenuItem2, rebootServerToolStripMenuItem, shutdownServerToolStripMenuItem });
+            controlSsrverToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { updateServerToolStripMenuItem, toolStripMenuItem2, rebootServerToolStripMenuItem, shutdownServerToolStripMenuItem, toolStripMenuItem3, restartFileStorageServiceToolStripMenuItem });
             controlSsrverToolStripMenuItem.Name = "controlSsrverToolStripMenuItem";
             controlSsrverToolStripMenuItem.Size = new Size(187, 22);
             controlSsrverToolStripMenuItem.Text = "Control Ssrver";
@@ -152,26 +159,40 @@
             // updateServerToolStripMenuItem
             // 
             updateServerToolStripMenuItem.Name = "updateServerToolStripMenuItem";
-            updateServerToolStripMenuItem.Size = new Size(163, 22);
+            updateServerToolStripMenuItem.Size = new Size(214, 22);
             updateServerToolStripMenuItem.Text = "Update Server";
             updateServerToolStripMenuItem.Click += updateServerToolStripMenuItem_Click;
             // 
             // toolStripMenuItem2
             // 
             toolStripMenuItem2.Name = "toolStripMenuItem2";
-            toolStripMenuItem2.Size = new Size(160, 6);
+            toolStripMenuItem2.Size = new Size(211, 6);
             // 
             // rebootServerToolStripMenuItem
             // 
             rebootServerToolStripMenuItem.Name = "rebootServerToolStripMenuItem";
-            rebootServerToolStripMenuItem.Size = new Size(163, 22);
+            rebootServerToolStripMenuItem.Size = new Size(214, 22);
             rebootServerToolStripMenuItem.Text = "Reboot Server";
+            rebootServerToolStripMenuItem.Click += rebootServerToolStripMenuItem_Click;
             // 
             // shutdownServerToolStripMenuItem
             // 
             shutdownServerToolStripMenuItem.Name = "shutdownServerToolStripMenuItem";
-            shutdownServerToolStripMenuItem.Size = new Size(163, 22);
+            shutdownServerToolStripMenuItem.Size = new Size(214, 22);
             shutdownServerToolStripMenuItem.Text = "Shutdown Server";
+            shutdownServerToolStripMenuItem.Click += shutdownServerToolStripMenuItem_Click;
+            // 
+            // toolStripMenuItem3
+            // 
+            toolStripMenuItem3.Name = "toolStripMenuItem3";
+            toolStripMenuItem3.Size = new Size(211, 6);
+            // 
+            // restartFileStorageServiceToolStripMenuItem
+            // 
+            restartFileStorageServiceToolStripMenuItem.Name = "restartFileStorageServiceToolStripMenuItem";
+            restartFileStorageServiceToolStripMenuItem.Size = new Size(214, 22);
+            restartFileStorageServiceToolStripMenuItem.Text = "Restart File Storage Service";
+            restartFileStorageServiceToolStripMenuItem.Click += restartFileStorageServiceToolStripMenuItem_Click;
             // 
             // backupDataToTableToolStripMenuItem
             // 
@@ -193,6 +214,13 @@
             systemInfoToolStripMenuItem.Size = new Size(187, 22);
             systemInfoToolStripMenuItem.Text = "System Info";
             systemInfoToolStripMenuItem.Click += systemInfoToolStripMenuItem_Click;
+            // 
+            // clearLogsToolStripMenuItem
+            // 
+            clearLogsToolStripMenuItem.Name = "clearLogsToolStripMenuItem";
+            clearLogsToolStripMenuItem.Size = new Size(187, 22);
+            clearLogsToolStripMenuItem.Text = "Clear Logs";
+            clearLogsToolStripMenuItem.Click += clearLogsToolStripMenuItem_Click;
             // 
             // helpToolStripMenuItem
             // 
@@ -218,22 +246,13 @@
             labelStatus.TabIndex = 1;
             labelStatus.Text = "label1";
             // 
-            // listBoxInfo
-            // 
-            listBoxInfo.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            listBoxInfo.FormattingEnabled = true;
-            listBoxInfo.Location = new Point(966, 99);
-            listBoxInfo.Name = "listBoxInfo";
-            listBoxInfo.Size = new Size(476, 697);
-            listBoxInfo.TabIndex = 2;
-            // 
             // chartTempView
             // 
             chartArea1.Name = "ChartArea1";
             chartTempView.ChartAreas.Add(chartArea1);
             legend1.Name = "Legend1";
             chartTempView.Legends.Add(legend1);
-            chartTempView.Location = new Point(0, 99);
+            chartTempView.Location = new Point(0, 109);
             chartTempView.Name = "chartTempView";
             series1.ChartArea = "ChartArea1";
             series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
@@ -249,9 +268,10 @@
             series2.Name = "HD temp";
             chartTempView.Series.Add(series1);
             chartTempView.Series.Add(series2);
-            chartTempView.Size = new Size(959, 702);
+            chartTempView.Size = new Size(1173, 702);
             chartTempView.TabIndex = 3;
             chartTempView.Text = "chart1";
+            chartTempView.GetToolTipText += chartTempView_GetToolTipText;
             // 
             // notifyIcon1
             // 
@@ -265,20 +285,62 @@
             // labelShowValue
             // 
             labelShowValue.AutoSize = true;
-            labelShowValue.Location = new Point(966, 59);
+            labelShowValue.Location = new Point(1046, 62);
             labelShowValue.Name = "labelShowValue";
             labelShowValue.Size = new Size(127, 17);
             labelShowValue.TabIndex = 4;
             labelShowValue.Text = "Default is choosen.";
             // 
+            // labelMin
+            // 
+            labelMin.AutoSize = true;
+            labelMin.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            labelMin.Location = new Point(1179, 109);
+            labelMin.Name = "labelMin";
+            labelMin.Size = new Size(45, 17);
+            labelMin.TabIndex = 5;
+            labelMin.Text = "label1";
+            // 
+            // labelMax
+            // 
+            labelMax.AutoSize = true;
+            labelMax.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            labelMax.Location = new Point(1179, 144);
+            labelMax.Name = "labelMax";
+            labelMax.Size = new Size(45, 17);
+            labelMax.TabIndex = 6;
+            labelMax.Text = "label2";
+            // 
+            // labelMedium
+            // 
+            labelMedium.AutoSize = true;
+            labelMedium.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            labelMedium.Location = new Point(1179, 182);
+            labelMedium.Name = "labelMedium";
+            labelMedium.Size = new Size(45, 17);
+            labelMedium.TabIndex = 7;
+            labelMedium.Text = "label3";
+            // 
+            // labelTempshow
+            // 
+            labelTempshow.AutoSize = true;
+            labelTempshow.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            labelTempshow.Location = new Point(1179, 349);
+            labelTempshow.Name = "labelTempshow";
+            labelTempshow.Size = new Size(0, 17);
+            labelTempshow.TabIndex = 8;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1456, 814);
+            ClientSize = new Size(1533, 814);
+            Controls.Add(labelTempshow);
+            Controls.Add(labelMedium);
+            Controls.Add(labelMax);
+            Controls.Add(labelMin);
             Controls.Add(labelShowValue);
             Controls.Add(chartTempView);
-            Controls.Add(listBoxInfo);
             Controls.Add(labelStatus);
             Controls.Add(menuStrip1);
             Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
@@ -310,7 +372,6 @@
         private ToolStripMenuItem helpToolStripMenuItem;
         private ToolStripMenuItem aboutServerMonitorToolStripMenuItem;
         private Label labelStatus;
-        private ListBox listBoxInfo;
         private System.Windows.Forms.DataVisualization.Charting.Chart chartTempView;
         private ToolStripMenuItem backupDataToTableToolStripMenuItem;
         private ToolStripMenuItem toolStripMenuItem1;
@@ -325,5 +386,12 @@
         private ToolStripMenuItem viewLogsToolStripMenuItem;
         private ToolStripMenuItem rebootServerToolStripMenuItem;
         private ToolStripSeparator toolStripMenuItem2;
+        private ToolStripMenuItem clearLogsToolStripMenuItem;
+        private ToolStripSeparator toolStripMenuItem3;
+        private ToolStripMenuItem restartFileStorageServiceToolStripMenuItem;
+        private Label labelMin;
+        private Label labelMax;
+        private Label labelMedium;
+        private Label labelTempshow;
     }
 }

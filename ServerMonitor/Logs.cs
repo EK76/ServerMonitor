@@ -17,6 +17,7 @@ namespace ServerMonitor
         }
 
         int checkColor = 0;
+        int indexStatus;
         string checkString;
         private void buttonClose_Click(object sender, EventArgs e)
         {
@@ -30,11 +31,21 @@ namespace ServerMonitor
             checkString = "select * from systemlogs;";
             MySqlCommand command = new MySqlCommand(checkString, conn);
             MySqlDataReader reader = command.ExecuteReader();
-            listBoxLogs.Items.Clear();
+            listViewLogs.Items.Clear();
+            indexStatus = 0;
             while (reader.Read())
             {
-               checkColor = reader.GetInt32("infocode");
-               listBoxLogs.Items.Add(reader.GetString("logtext"));
+                checkColor = reader.GetInt32("infocode");
+                listViewLogs.Items.Add(reader.GetString("logtext") + " | " + reader.GetDateTime("datecreated").ToString());
+                if (checkColor == 0)
+                {                   
+                  listViewLogs.Items[indexStatus].ForeColor = Color.Black;
+                }
+                else
+                {
+                  listViewLogs.Items[indexStatus].ForeColor = Color.Red;
+                }
+                indexStatus++;
             }
             conn.Close();
         }

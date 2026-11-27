@@ -30,7 +30,7 @@
         {
             buttonOk = new Button();
             buttonCancel = new Button();
-            textBox1 = new TextBox();
+            textBoxCreate = new TextBox();
             labelText = new Label();
             SuspendLayout();
             // 
@@ -43,6 +43,7 @@
             buttonOk.TabIndex = 0;
             buttonOk.Text = "Ok";
             buttonOk.UseVisualStyleBackColor = true;
+            buttonOk.Click += buttonOk_Click;
             // 
             // buttonCancel
             // 
@@ -53,14 +54,16 @@
             buttonCancel.TabIndex = 1;
             buttonCancel.Text = "Cancel";
             buttonCancel.UseVisualStyleBackColor = true;
+            buttonCancel.Click += buttonCancel_Click;
             // 
-            // textBox1
+            // textBoxCreate
             // 
-            textBox1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            textBox1.Location = new Point(29, 62);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(271, 25);
-            textBox1.TabIndex = 2;
+            textBoxCreate.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            textBoxCreate.Location = new Point(29, 62);
+            textBoxCreate.Name = "textBoxCreate";
+            textBoxCreate.Size = new Size(271, 25);
+            textBoxCreate.TabIndex = 2;
+            textBoxCreate.KeyPress += textBoxCreate_KeyPress;
             // 
             // labelText
             // 
@@ -78,7 +81,7 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(328, 153);
             Controls.Add(labelText);
-            Controls.Add(textBox1);
+            Controls.Add(textBoxCreate);
             Controls.Add(buttonCancel);
             Controls.Add(buttonOk);
             MaximizeBox = false;
@@ -86,6 +89,7 @@
             Name = "FormCreateTable";
             ShowIcon = false;
             Text = "Server Monitor";
+            Load += FormCreateTable_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -94,7 +98,7 @@
 
         private Button buttonOk;
         private Button buttonCancel;
-        private TextBox textBox1;
+        private TextBox textBoxCreate;
         private Label labelText;
     }
 }

@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             buttonClose = new Button();
-            listBoxLogs = new ListBox();
+            listViewLogs = new ListView();
             SuspendLayout();
             // 
             // buttonClose
             // 
-            buttonClose.Location = new Point(500, 525);
+            buttonClose.Location = new Point(649, 528);
             buttonClose.Name = "buttonClose";
             buttonClose.Size = new Size(75, 23);
             buttonClose.TabIndex = 0;
@@ -42,21 +42,22 @@
             buttonClose.UseVisualStyleBackColor = true;
             buttonClose.Click += buttonClose_Click;
             // 
-            // listBoxLogs
+            // listViewLogs
             // 
-            listBoxLogs.FormattingEnabled = true;
-            listBoxLogs.Location = new Point(1, 1);
-            listBoxLogs.Name = "listBoxLogs";
-            listBoxLogs.SelectionMode = SelectionMode.None;
-            listBoxLogs.Size = new Size(580, 514);
-            listBoxLogs.TabIndex = 1;
+            listViewLogs.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            listViewLogs.Location = new Point(2, 6);
+            listViewLogs.Name = "listViewLogs";
+            listViewLogs.Size = new Size(722, 513);
+            listViewLogs.TabIndex = 2;
+            listViewLogs.UseCompatibleStateImageBehavior = false;
+            listViewLogs.View = View.List;
             // 
             // FormLogs
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(587, 551);
-            Controls.Add(listBoxLogs);
+            ClientSize = new Size(726, 551);
+            Controls.Add(listViewLogs);
             Controls.Add(buttonClose);
             MaximizeBox = false;
             MinimizeBox = false;
@@ -70,6 +71,6 @@
         #endregion
 
         private Button buttonClose;
-        private ListBox listBoxLogs;
+        private ListView listViewLogs;
     }
 }

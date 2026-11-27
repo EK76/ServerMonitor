@@ -17,6 +17,7 @@ namespace ServerMonitor
         }
 
         string checkString;
+        MySqlConnection conn = new MySqlConnection(FormMain.connString);
         private void buttonClose_Click(object sender, EventArgs e)
         {
             Close();
@@ -25,9 +26,9 @@ namespace ServerMonitor
         private void FormTableManager_Load(object sender, EventArgs e)
         {
             listBoxTables.Items.Clear();
-            MySqlConnection conn = new MySqlConnection(FormMain.connString);
+            
             conn.Open();
-            checkString = "show tables where Tables_in_serverstatus like '%table%';";
+            checkString = "show tables where Tables_in_serverstatus not in('statusinfo','systemlogs')";
             MySqlCommand command = new MySqlCommand(checkString, conn);
             MySqlDataReader reader = command.ExecuteReader();
             while (reader.Read())
@@ -39,14 +40,22 @@ namespace ServerMonitor
 
         private void listBoxTables_Click(object sender, EventArgs e)
         {
+            string chosenTable;
+
+            chosenTable = listBoxTables.SelectedItem.ToString();
             buttonDelete.Enabled = listBoxTables.SelectedItems.Count > 0;
+            checkString = "select count(*) as 'showrows' from " + chosenTable;
+            conn.Open();
+            MySqlCommand command = new MySqlCommand(checkString, conn);
+            MySqlDataReader reader = command.ExecuteReader();
+            reader.Read();
+            labelNumbers.Text = "Numbers of rows: " + reader.GetInt32("showrows");
+            conn.Close();
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
         {
-            // MessageBox.Show("Are you sure that  you want to delete the selected tables?");
             DialogResult dialogResult = MessageBox.Show("Are you sure that  you want to delete the selected tables?", "Server Monitor", MessageBoxButtons.YesNo);
-            MySqlConnection conn = new MySqlConnection(FormMain.connString);
             if (dialogResult == DialogResult.Yes)
             {
                 foreach (var deleteTable in listBoxTables.SelectedItems)
@@ -59,7 +68,7 @@ namespace ServerMonitor
                 }
                 listBoxTables.Items.Clear();
                 conn.Open();
-                checkString = "show tables where Tables_in_serverstatus like '%tempdata%';";
+                checkString = "show tables where Tables_in_serverstatus not in('statusinfo','systemlogs')";
                 MySqlCommand command2 = new MySqlCommand(checkString, conn);
                 MySqlDataReader reader2 = command2.ExecuteReader();
                 while (reader2.Read())
