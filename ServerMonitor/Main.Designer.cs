@@ -90,20 +90,21 @@
             // saveDataToolStripMenuItem
             // 
             saveDataToolStripMenuItem.Name = "saveDataToolStripMenuItem";
-            saveDataToolStripMenuItem.Size = new Size(134, 22);
+            saveDataToolStripMenuItem.Size = new Size(180, 22);
             saveDataToolStripMenuItem.Text = "Save Data";
+            saveDataToolStripMenuItem.Click += saveDataToolStripMenuItem_Click;
             // 
             // openTabletoolStripMenuItem
             // 
             openTabletoolStripMenuItem.Name = "openTabletoolStripMenuItem";
-            openTabletoolStripMenuItem.Size = new Size(134, 22);
+            openTabletoolStripMenuItem.Size = new Size(180, 22);
             openTabletoolStripMenuItem.Text = "Open Table";
             openTabletoolStripMenuItem.SelectedChanged += openTabletoolStripMenuItem_SelectedChanged;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(134, 22);
+            exitToolStripMenuItem.Size = new Size(180, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 

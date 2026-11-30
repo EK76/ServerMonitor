@@ -11,6 +11,8 @@ from luma.oled.device import sh1106
 import paho.mqtt.client as mqtt
 import json
 import os 
+import signal
+
 
 config = {
   'host':'localhost',
@@ -19,12 +21,11 @@ config = {
   'database':'serverstatus' 
 }
 
-broker = "192.168.0.153"   # MQTT broker IP
+broker = "192.168.0.153"  
 topic = "tempdata"
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
 client.connect(broker, 1883, 60)
-
 
 def cpustatus():
     with open("/sys/class/thermal/thermal_zone0/temp") as f:
@@ -42,15 +43,20 @@ def hdstatus():
         return int(match.group(1))
     return None
 
-def addrecord():
- #   cputemp = round(cpustatus(), 1)
- #   hdtemp = round(hdstatus(), 1)
+def addrecord(checkdb):
+    checkdb = True
     print(f"CPU temp: {cputemp} | HD temp: {hdtemp}")
-    connection = mysql.connector.connect(**config)
-    cursor = connection.cursor()
-    query = "insert into statusinfo(cputemp, hdtemp) VALUES (%s, %s)"
-    cursor.execute(query, (cputemp, hdtemp))
-    connection.commit()
+    try:  
+      connection = mysql.connector.connect(**config)
+      cursor = connection.cursor()
+      query = "insert into statusinfo(cputemp, hdtemp) VALUES (%s, %s)"
+      cursor.execute(query, (cputemp, hdtemp))
+      connection.commit()
+      connection.close()
+    except mysql.connector.Error as e:
+      checkdb = False
+      print(f"MySQL error: {e}")
+    return checkdb
 
 def oledinfo(row1, row2, row3, row4):
   row4 = now.strftime("%d-%m-%Y  %H:%M")
@@ -61,29 +67,49 @@ def oledinfo(row1, row2, row3, row4):
     draw.text((5, 34), row3, fill="white")
     draw.text((5, 46), row4, fill="white")
 
+def cleanup(signum, frame):
+  print("Closing program and cleaning up resources.")
+  try:
+    device.cleanup()
+  except Exception as e:
+    print(e)
+    sys.exit(0)
+
+signal.signal(signal.SIGTERM, cleanup)
+signal.signal(signal.SIGINT, cleanup)
+
 serial = i2c(port=1, address=0x3C)
 device = sh1106(serial, width=128, height=64, rotate=2)
 lastrunhour = None
 count = 0
+count2 = 0
+checkdb = True
 print("Temperature monitoring.")
 while True:
-  cputemp = round(cpustatus(),0)
-  hdtemp = round(hdstatus(),0)
+  cputemp = round(cpustatus(),1)
+  hdtemp = round(hdstatus(),1)
   now = datetime.datetime.now()
-  if now.minute == 0 and now.hour != lastrunhour:
-    addrecord()       
+ # if now.minute == 0 and now.hour != lastrunhour:
+  if count2 == 30:
+    print(f"Count {count2}");
+    checkdb = addrecord(checkdb)       
     lastrunhour = now.hour  
+    count2 = 0
+
   if count == 10:
     payload = {
       "CPU temp": cputemp,
       "HD temp": hdtemp
     }
     showdate = now.strftime("%d-%m-%Y %H:%M")
-    client.publish(topic, f"Date:{showdate} CPU temp:{cputemp} °C HD temp:{hdtemp} °C")
-
-    oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","","")
-    #client.publish(topic, json.dumps(payload))
-    print(f"Count: {count}")
+    client.publish(topic, f"{showdate} CPU temp: {cputemp} °C | HD temp: {hdtemp} °C")
+    if checkdb == True:
+      oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","","")
+      print(f"Count: {count}")
+    else:
+      oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","Database error","")
+      print(f"Count: {count}")
     count = 0
   time.sleep(1)
   count = count + 1
+  count2 = count2 + 1

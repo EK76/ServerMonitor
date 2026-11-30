@@ -29,6 +29,7 @@ namespace ServerMonitor
         List<decimal> cpuvalues = new List<decimal>();
         List<decimal> hdvalues = new List<decimal>();
         List<string> datevalues = new List<string>();
+        List<string> addMenus = new List<string>();
         MySqlConnection conn = new MySqlConnection(connString);
         private IMqttClient mqttClient;
 
@@ -130,6 +131,36 @@ namespace ServerMonitor
             conn.Close();
         }
 
+        void addMenuTables()
+        {
+            conn.Open();
+            checkString = "show tables where Tables_in_serverstatus not in('statusinfo','systemlogs')";
+            MySqlCommand command = new MySqlCommand(checkString, conn);
+            MySqlDataReader reader = command.ExecuteReader();
+            addMenus.Clear();
+            openTabletoolStripMenuItem.DropDownItems.Clear();
+            while (reader.Read())
+            {
+                addMenus.Add(reader.GetString("Tables_in_serverstatus"));
+            }
+            conn.Close();
+
+            foreach (var tableName in addMenus)
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(tableName);
+                item.Click += TableMenu_Click;
+                openTabletoolStripMenuItem.DropDownItems.Add(item);
+            }
+        }
+
+        private void TableMenu_Click(object sender, EventArgs e)
+        {
+            string selectedTable = ((ToolStripMenuItem)sender).Text;
+            checkString = "select * from " + selectedTable;
+            showTable(checkString);
+            labelShowValue.Text = "Table " + selectedTable + " is choosen.";
+            defaultToolStripMenuItem.Enabled = true;
+        }
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
             Close();
@@ -148,6 +179,7 @@ namespace ServerMonitor
             checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
             showDate(checkString2);
             await StartMqttAsync();
+            //addMenuTables();
         }
 
         private void tableManagerToolStripMenuItem_Click(object sender, EventArgs e)
@@ -234,7 +266,7 @@ namespace ServerMonitor
 
         private void openTabletoolStripMenuItem_SelectedChanged(object sender, EventArgs e)
         {
-
+            addMenuTables();
         }
         private void viewLogsToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -249,8 +281,8 @@ namespace ServerMonitor
             {
                 conn.Open();
                 checkString2 = "delete from systemlogs;";
-                MySqlCommand command2 = new MySqlCommand(checkString2, conn);
-                MySqlDataReader reader2 = command2.ExecuteReader();
+                MySqlCommand command = new MySqlCommand(checkString2, conn);
+                MySqlDataReader reader = command.ExecuteReader();
                 conn.Close();
                 MessageBox.Show("View logs have cleared!");
             }
@@ -274,7 +306,6 @@ namespace ServerMonitor
                         process.Start();
                         process.WaitForExit();
                     }
-
                 }
             }
             catch (Exception ex)
@@ -282,7 +313,6 @@ namespace ServerMonitor
                 MessageBox.Show("Filestorage server is not working!");
             }
         }
-
 
         private void shutdownServerToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -302,7 +332,6 @@ namespace ServerMonitor
                         process.Start();
                         process.WaitForExit();
                     }
-
                 }
             }
             catch (Exception ex)
@@ -354,6 +383,11 @@ namespace ServerMonitor
             {
                 labelTempshow.Text = "";
             }
+        }
+
+        private void saveDataToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
