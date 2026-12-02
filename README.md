@@ -1,19 +1,46 @@
 # Server Monitor
 
 
-The purpose of this project was to build a file server for storing our files (documents, pictures, videos, project files, etc.) and to monitor the CPU and hard disk temperatures using a Visual Studio C# application.
-The CPU and hard disk temperatures are read using a Python script. The same script also sends data to an OLED display and, through an MQTT service, to other devices on the same network. Additionally, 
+The purpose of this project was to build a file server for storing our files (documents, pictures, videos, project files, etc.) and to monitor the CPU and hard disk temperatures using a Visual Studio C# application
+and an OLED display. The CPU and hard disk temperatures are read using a Python script. The same script also sends data to an OLED display and, through an MQTT service, to other devices on the same network. Additionally, 
 it saves temperature data to a MySQL database every hour. The system stores temperature data for up to seven days, which can be viewed using the Visual Studio C# application.
 
 
 The file server is a Raspberry Pi 5 running the Debian GNU/Linux 13 (Trixie) operating system.
-I selected a Western Digital Blue SN5100 1 TB SSD for both the operating system and file storage. The Python script is located in the Python folder within this project. The installed Python version is 3.13.5.
+I selected a Western Digital Blue SN5100 1 TB SSD NVMe for both the operating system and file storage. The Python script is located in the Python folder within this project. The installed Python version is 3.13.5.
 
 To read the hard disk temperatures, you can install Smartmontools, for example.
 ```
 sudo apt install smartmontools
 ```
-To read the CPU temperature, use the data from the sys/class/thermal/thermal_zone0/tempcd wuth help of commando cat.
+To read the CPU temperature, use the data from the /sys/class/thermal/thermal_zone0/temp file with help of commando cat.
+
+MQTT (Message Queuing Telemetry Transport)
+It is a lightweight, publish-subscribe network protocol designed for machine-to-machine (M2M) communication and the Internet of Things (IoT). 
+It is ideal for low-bandwidth, high-latency, or unreliable networks, making it the standard for connecting remote devices, sensors, 
+and mobile applications with minimal power consumption. More info about [MQTT](https://en.wikipedia.org/wiki/MQTT).
+
+### MQTT broker installation.
+
+Here is a short description how to install your own broker, in this case I have chosen Mosquitto, which can be used to send MQTT messages from the Raspberry Pi 5 device to another device. 
+```
+sudo apt install mosquitto-clients
+sudo apt install mosquitto
+```
+Then start using Mosquitto by typing.
+```
+sudo systemctl start mosquitto
+```
+Optionally if you wan't that the Mosquitto service starts automatically when device boots, then type.
+```
+sudo systemctl enable mosquitto
+```
+These two lines are included in the Python script to send MQTT messages to other devices.
+```
+broker = "192.168.0.153"
+topic = "tempdata"
+```
+The Visual Studio C# application subscribes to MQTT topics and receives messages sent by Raspberry PI 5 device.
 
 The following hardware components were used in this project:
 
@@ -21,8 +48,11 @@ The following hardware components were used in this project:
 - Raspberry Pi 5 case with an integrated M.2 board
 - 1.3-inch OLED display
 - NVMe M.2 SSD for operating system and file storage
-  
-### 1.3" oled display.
+
+For this project, I have selected the Argon ONE V5 M.2 Case for the Raspberry Pi 5 device.<br />
+<img width="200" height="300" alt="Screenshot 2026-12-01 151755" src="https://github.com/user-attachments/assets/1569ef4e-8beb-442f-b91a-67747ef58575" />
+
+### 1.3" OLED display.
 
 <img width="263" height="285" alt="oled" src="https://github.com/user-attachments/assets/8c84f64e-cf72-41dd-84b8-30bb26221663" />
 
@@ -61,7 +91,7 @@ sudo pip3 install luma.oled
 
 ### Database
 
-This project uses two MySQL database tables. The installed database server is MariaDB Server version 11.8.9+ds-0+deb13u1.
+This project uses two MySQL tables. The installed database server is MariaDB Server version 11.8.9+ds-0+deb13u1.
 The tables are:
 - statusinfo – Stores CPU and hard disk temperature data.
 - systemlog – Stores log entries and records events that occur within the project.
@@ -88,7 +118,7 @@ primary key(id)
 );
 ```
 A systemd service named temperaturestatus.service was created to automatically start the Python script whenever the file server is started, rebooted, or recovered from a shutdown.
-
+```
 Unit]
 Description=Show temperature status.
 
@@ -103,9 +133,9 @@ Restart=on-abort
 
 [Install]
 WantedBy=multi-user.target
-
+```
 The MySQL password used by this project is stored in the etc/filestorage/filestorage.conf configuration file. Sensitive information, such as passwords, API keys, tokens, 
-and database credentials, should never be stored directly in source code. A recommended approach is to use environment variables, which is the method used in this project. 
+and database credentials, should never be stored directly in source code. A recommended approach is to use environment variables or the password can be stored in a conf file which is the method used in this project. 
 
 The .temperaturestatus 
 service can also be controlled from the Visual Studio C# application. To allow the application to manage the service without prompting 
@@ -113,7 +143,7 @@ for a sudo password put this line at bottom of /etc/sudoers file with the help o
 ```
 %sudo   ALL=(ALL:ALL) ALL
 ```
-I have created two small Bash scripts on the Raspberry Pi 5 device that check and update the fileserver., checkupdates.sh and updatesystem.sh. 
+I have created two small Bash scripts on the Raspberry Pi 5 device that check and update the fileserver, checkupdates.sh and updatesystem.sh. 
 These scripts allow me to check for available updates and update the Raspberry Pi 5 device's operating system remotely from a Visual Studio C# application via an SSH connection. 
 These two Bash scripts can be found in the System folder of this GitHub project.
 
@@ -134,6 +164,11 @@ Both Bash scripts can be found in the System folder of this GitHub project.
 During the development of this project, I installed one external packages through the Visual Studio NuGet Package Manager
 - MySql.Data (Oracle Corporation) The MySql.Data package, developed by Oracle Corporation, provides a .NET data provider for MySQL databases.
 It enables the Visual Studio C# application to connect to a MySQL database, execute queries, retrieve data, and modify database records efficiently.
+
+A picture of my project's Visual Studio application.
+
+<img width="1527" height="841" alt="image" src="https://github.com/user-attachments/assets/643c1d98-a8fc-4588-ac88-35c3c1aa41a4" />
+
 
 
 
