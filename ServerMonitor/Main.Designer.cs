@@ -44,6 +44,8 @@
             chooseDayToolStripMenuItem = new ToolStripMenuItem();
             chooseDaytoolStripComboBox = new ToolStripComboBox();
             viewLogsToolStripMenuItem = new ToolStripMenuItem();
+            logsToolStripMenuItem = new ToolStripMenuItem();
+            storageBackupsToolStripMenuItem = new ToolStripMenuItem();
             toolsToolStripMenuItem = new ToolStripMenuItem();
             controlSsrverToolStripMenuItem = new ToolStripMenuItem();
             updateServerToolStripMenuItem = new ToolStripMenuItem();
@@ -138,10 +140,25 @@
             // 
             // viewLogsToolStripMenuItem
             // 
+            viewLogsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logsToolStripMenuItem, storageBackupsToolStripMenuItem });
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
             viewLogsToolStripMenuItem.Size = new Size(180, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
             viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
+            // 
+            // logsToolStripMenuItem
+            // 
+            logsToolStripMenuItem.Name = "logsToolStripMenuItem";
+            logsToolStripMenuItem.Size = new Size(180, 22);
+            logsToolStripMenuItem.Text = "Logs";
+            logsToolStripMenuItem.Click += logsToolStripMenuItem_Click;
+            // 
+            // storageBackupsToolStripMenuItem
+            // 
+            storageBackupsToolStripMenuItem.Name = "storageBackupsToolStripMenuItem";
+            storageBackupsToolStripMenuItem.Size = new Size(180, 22);
+            storageBackupsToolStripMenuItem.Text = "Storage Backups";
+            storageBackupsToolStripMenuItem.SelectedChanged += storageBackupsToolStripMenuItem_SelectedChanged;
             // 
             // toolsToolStripMenuItem
             // 
@@ -394,5 +411,7 @@
         private Label labelMax;
         private Label labelMedium;
         private Label labelTempshow;
+        private ToolStripMenuItem logsToolStripMenuItem;
+        private ToolStripMenuItem storageBackupsToolStripMenuItem;
     }
 }

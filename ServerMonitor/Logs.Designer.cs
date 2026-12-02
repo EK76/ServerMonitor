@@ -34,7 +34,7 @@
             // 
             // buttonClose
             // 
-            buttonClose.Location = new Point(649, 528);
+            buttonClose.Location = new Point(649, 525);
             buttonClose.Name = "buttonClose";
             buttonClose.Size = new Size(75, 23);
             buttonClose.TabIndex = 0;

@@ -22,14 +22,16 @@ namespace ServerMonitor
             InitializeComponent();
         }
         public static string connString = "SERVER = filestorage; DATABASE = serverstatus; UID = adminuser; PASSWORD =Test0880!;";
+        public static string selectedLogFile;
         int addPoint, point;
 
         public static string checkString;
-        string checkString2;
+        string checkString2, menuFile;
         List<decimal> cpuvalues = new List<decimal>();
         List<decimal> hdvalues = new List<decimal>();
         List<string> datevalues = new List<string>();
         List<string> addMenus = new List<string>();
+        List<string> addFiles = new List<string>();
         MySqlConnection conn = new MySqlConnection(connString);
         private IMqttClient mqttClient;
 
@@ -54,7 +56,7 @@ namespace ServerMonitor
             };
 
             var options = new MqttClientOptionsBuilder()
-                .WithTcpServer("192.168.0.153", 1883)
+                .WithTcpServer("Filestorage", 1883)
                 .Build();
 
             await mqttClient.ConnectAsync(options);
@@ -153,6 +155,31 @@ namespace ServerMonitor
             }
         }
 
+
+        void addMenuTables2()
+        {
+            int maxFiles = 10, index = 0;
+            string logFolder = @"\\filestorage\storage\System\logs";
+            var latestFiles = Directory.GetFiles(logFolder)
+                .Where(f => Path.GetFileName(f) != "database.log")
+                .Select(f => new FileInfo(f))
+                .OrderByDescending(f => f.LastWriteTime)
+                .Take(maxFiles)
+                .ToList();
+
+            storageBackupsToolStripMenuItem.DropDownItems.Clear();
+            addFiles.Clear();
+            foreach (var logfile in latestFiles)
+            {
+                DateTime fileLogCreation = logfile.CreationTime;
+                addFiles.Add(logfile.FullName);
+                ToolStripMenuItem item = new ToolStripMenuItem(fileLogCreation.ToString("dd-MM-yyyy"));
+                item.Tag = index;
+                item.Click += LogFileClick;
+                storageBackupsToolStripMenuItem.DropDownItems.Add(item);
+                index++;
+            }
+        }
         private void TableMenu_Click(object sender, EventArgs e)
         {
             string selectedTable = ((ToolStripMenuItem)sender).Text;
@@ -160,6 +187,15 @@ namespace ServerMonitor
             showTable(checkString);
             labelShowValue.Text = "Table " + selectedTable + " is choosen.";
             defaultToolStripMenuItem.Enabled = true;
+        }
+
+        private void LogFileClick(object sender, EventArgs e)
+        {
+            int selectedIndex = (int)((ToolStripMenuItem)sender).Tag;
+            selectedLogFile = addFiles[selectedIndex];
+            FormStorageLogs logForm = new FormStorageLogs();
+            logForm.ShowDialog();
+
         }
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -270,8 +306,7 @@ namespace ServerMonitor
         }
         private void viewLogsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            FormLogs viewlogs = new FormLogs();
-            viewlogs.ShowDialog();
+
         }
 
         private void clearLogsToolStripMenuItem_Click(object sender, EventArgs e)
@@ -388,6 +423,17 @@ namespace ServerMonitor
         private void saveDataToolStripMenuItem_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void logsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            FormLogs viewlogs = new FormLogs();
+            viewlogs.ShowDialog();
+        }
+
+        private void storageBackupsToolStripMenuItem_SelectedChanged(object sender, EventArgs e)
+        {
+            addMenuTables2();
         }
     }
 }
