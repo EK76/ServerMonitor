@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
@@ -92,21 +92,21 @@
             // saveDataToolStripMenuItem
             // 
             saveDataToolStripMenuItem.Name = "saveDataToolStripMenuItem";
-            saveDataToolStripMenuItem.Size = new Size(180, 22);
+            saveDataToolStripMenuItem.Size = new Size(134, 22);
             saveDataToolStripMenuItem.Text = "Save Data";
             saveDataToolStripMenuItem.Click += saveDataToolStripMenuItem_Click;
             // 
             // openTabletoolStripMenuItem
             // 
             openTabletoolStripMenuItem.Name = "openTabletoolStripMenuItem";
-            openTabletoolStripMenuItem.Size = new Size(180, 22);
+            openTabletoolStripMenuItem.Size = new Size(134, 22);
             openTabletoolStripMenuItem.Text = "Open Table";
             openTabletoolStripMenuItem.SelectedChanged += openTabletoolStripMenuItem_SelectedChanged;
             // 
             // exitToolStripMenuItem
             // 
             exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            exitToolStripMenuItem.Size = new Size(180, 22);
+            exitToolStripMenuItem.Size = new Size(134, 22);
             exitToolStripMenuItem.Text = "Exit";
             exitToolStripMenuItem.Click += exitToolStripMenuItem_Click;
             // 
@@ -121,7 +121,7 @@
             // 
             defaultToolStripMenuItem.Enabled = false;
             defaultToolStripMenuItem.Name = "defaultToolStripMenuItem";
-            defaultToolStripMenuItem.Size = new Size(180, 22);
+            defaultToolStripMenuItem.Size = new Size(137, 22);
             defaultToolStripMenuItem.Text = "Default";
             defaultToolStripMenuItem.Click += defaultToolStripMenuItem_Click;
             // 
@@ -129,7 +129,7 @@
             // 
             chooseDayToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { chooseDaytoolStripComboBox });
             chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(180, 22);
+            chooseDayToolStripMenuItem.Size = new Size(137, 22);
             chooseDayToolStripMenuItem.Text = "Choose Day";
             // 
             // chooseDaytoolStripComboBox
@@ -142,21 +142,21 @@
             // 
             viewLogsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logsToolStripMenuItem, storageBackupsToolStripMenuItem });
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
-            viewLogsToolStripMenuItem.Size = new Size(180, 22);
+            viewLogsToolStripMenuItem.Size = new Size(137, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
             viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
             // 
             // logsToolStripMenuItem
             // 
             logsToolStripMenuItem.Name = "logsToolStripMenuItem";
-            logsToolStripMenuItem.Size = new Size(180, 22);
+            logsToolStripMenuItem.Size = new Size(161, 22);
             logsToolStripMenuItem.Text = "Logs";
             logsToolStripMenuItem.Click += logsToolStripMenuItem_Click;
             // 
             // storageBackupsToolStripMenuItem
             // 
             storageBackupsToolStripMenuItem.Name = "storageBackupsToolStripMenuItem";
-            storageBackupsToolStripMenuItem.Size = new Size(180, 22);
+            storageBackupsToolStripMenuItem.Size = new Size(161, 22);
             storageBackupsToolStripMenuItem.Text = "Storage Backups";
             storageBackupsToolStripMenuItem.SelectedChanged += storageBackupsToolStripMenuItem_SelectedChanged;
             // 
@@ -260,32 +260,32 @@
             labelStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             labelStatus.Location = new Point(12, 59);
             labelStatus.Name = "labelStatus";
-            labelStatus.Size = new Size(57, 21);
+            labelStatus.Size = new Size(126, 21);
             labelStatus.TabIndex = 1;
-            labelStatus.Text = "label1";
+            labelStatus.Text = "Loading data....";
             // 
             // chartTempView
             // 
-            chartArea1.Name = "ChartArea1";
-            chartTempView.ChartAreas.Add(chartArea1);
-            legend1.Name = "Legend1";
-            chartTempView.Legends.Add(legend1);
+            chartArea2.Name = "ChartArea1";
+            chartTempView.ChartAreas.Add(chartArea2);
+            legend2.Name = "Legend1";
+            chartTempView.Legends.Add(legend2);
             chartTempView.Location = new Point(0, 109);
             chartTempView.Name = "chartTempView";
-            series1.ChartArea = "ChartArea1";
-            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series1.Legend = "Legend1";
-            series1.MarkerSize = 8;
-            series1.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series1.Name = "CPU temp";
-            series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series2.Legend = "Legend1";
-            series2.MarkerSize = 8;
-            series2.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series2.Name = "HD temp";
-            chartTempView.Series.Add(series1);
-            chartTempView.Series.Add(series2);
+            series3.ChartArea = "ChartArea1";
+            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series3.Legend = "Legend1";
+            series3.MarkerSize = 8;
+            series3.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
+            series3.Name = "CPU temp";
+            series4.ChartArea = "ChartArea1";
+            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series4.Legend = "Legend1";
+            series4.MarkerSize = 8;
+            series4.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
+            series4.Name = "HD temp";
+            chartTempView.Series.Add(series3);
+            chartTempView.Series.Add(series4);
             chartTempView.Size = new Size(1173, 702);
             chartTempView.TabIndex = 3;
             chartTempView.Text = "chart1";
@@ -342,11 +342,11 @@
             // labelTempshow
             // 
             labelTempshow.AutoSize = true;
-            labelTempshow.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            labelTempshow.Location = new Point(1179, 349);
+            labelTempshow.Location = new Point(1191, 458);
             labelTempshow.Name = "labelTempshow";
-            labelTempshow.Size = new Size(0, 17);
+            labelTempshow.Size = new Size(179, 17);
             labelTempshow.TabIndex = 8;
+            labelTempshow.Text = "Display temperature status,";
             // 
             // FormMain
             // 
@@ -410,8 +410,8 @@
         private Label labelMin;
         private Label labelMax;
         private Label labelMedium;
-        private Label labelTempshow;
         private ToolStripMenuItem logsToolStripMenuItem;
         private ToolStripMenuItem storageBackupsToolStripMenuItem;
+        private Label labelTempshow;
     }
 }

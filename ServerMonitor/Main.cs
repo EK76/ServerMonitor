@@ -12,6 +12,7 @@ using static System.ComponentModel.Design.ObjectSelectorEditor;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.Marshalling.IIUnknownCacheStrategy;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
+using Application = System.Windows.Forms.Application;
 
 namespace ServerMonitor
 {
@@ -22,7 +23,7 @@ namespace ServerMonitor
             InitializeComponent();
         }
         public static string connString = "SERVER = filestorage; DATABASE = serverstatus; UID = adminuser; PASSWORD =Test0880!;";
-        public static string selectedLogFile;
+        public static string selectedLogFile, temperatureData;
         int addPoint, point;
 
         public static string checkString;
@@ -48,8 +49,13 @@ namespace ServerMonitor
                 BeginInvoke(() =>
                 {
                     labelStatus.Text = message;
-                    message = message.Substring(5);
-                    notifyIcon1.Text = message;
+                    if (FormMinimizeDisplay.Instance != null)
+                    {
+                        FormMinimizeDisplay.Instance.Temperature = message;
+                    }
+                   message = message.Substring(10);
+                   notifyIcon1.Text = message;
+
                 });
 
                 return Task.CompletedTask;
@@ -81,7 +87,7 @@ namespace ServerMonitor
                 counterItems++;
                 cpuvalues.Add(reader2.GetDecimal("cputemp"));
                 hdvalues.Add(reader2.GetDecimal("hdtemp"));
-                datevalues.Add(reader2.GetDateTime("datecreated").ToString());
+                datevalues.Add(reader2.GetDateTime("datecreated").ToString("dd-MM-yyyy HH:mm"));
             }
             conn.Close();
 
@@ -267,14 +273,20 @@ namespace ServerMonitor
             {
                 Hide();
                 notifyIcon1.Visible = true;
+                FormMinimizeDisplay minimizeDisplay = new FormMinimizeDisplay();
+                minimizeDisplay.Show();
             }
         }
-
         private void notifyIcon1_Click(object sender, EventArgs e)
         {
             Show();
             this.WindowState = FormWindowState.Normal;
             notifyIcon1.Visible = false;
+            FormMinimizeDisplay minimizeDisplay = Application.OpenForms.OfType<FormMinimizeDisplay>().FirstOrDefault();
+            if (minimizeDisplay != null && !minimizeDisplay.IsDisposed)
+            {
+                minimizeDisplay.Close();
+            }
         }
 
         private void defaultToolStripMenuItem_Click(object sender, EventArgs e)
@@ -434,6 +446,12 @@ namespace ServerMonitor
         private void storageBackupsToolStripMenuItem_SelectedChanged(object sender, EventArgs e)
         {
             addMenuTables2();
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            FormMinimizeDisplay minimizeDisplay = new FormMinimizeDisplay();
+            minimizeDisplay.Show();
         }
     }
 }

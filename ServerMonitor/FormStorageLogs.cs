@@ -21,6 +21,7 @@ namespace ServerMonitor
             richTextBoxShowLog.Text = sr.ReadToEnd();
             sr.Close();
             trackBarTextSize.Value = 1;
+            toolStripStatusLabelFile.Text = "Log File: " + FormMain.selectedLogFile + " is selected.";
         }
 
         private void buttonClose_Click(object sender, EventArgs e)

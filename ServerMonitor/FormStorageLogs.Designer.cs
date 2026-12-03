@@ -32,7 +32,10 @@
             buttonClose = new Button();
             trackBarTextSize = new TrackBar();
             labelTextSize = new Label();
+            statusStrip1 = new StatusStrip();
+            toolStripStatusLabelFile = new ToolStripStatusLabel();
             ((System.ComponentModel.ISupportInitialize)trackBarTextSize).BeginInit();
+            statusStrip1.SuspendLayout();
             SuspendLayout();
             // 
             // richTextBoxShowLog
@@ -45,7 +48,6 @@
             richTextBoxShowLog.Size = new Size(1023, 682);
             richTextBoxShowLog.TabIndex = 0;
             richTextBoxShowLog.Text = "";
-            richTextBoxShowLog.TextChanged += this.richTextBoxShowLog_TextChanged;
             // 
             // buttonClose
             // 
@@ -64,7 +66,6 @@
             trackBarTextSize.Name = "trackBarTextSize";
             trackBarTextSize.Size = new Size(104, 45);
             trackBarTextSize.TabIndex = 2;
-            trackBarTextSize.Scroll += this.trackBarTextSize_Scroll;
             trackBarTextSize.ValueChanged += trackBarTextSize_ValueChanged;
             trackBarTextSize.SizeChanged += trackBarTextSize_SizeChanged;
             // 
@@ -77,11 +78,27 @@
             labelTextSize.TabIndex = 3;
             labelTextSize.Text = "Text Size: Medium";
             // 
+            // statusStrip1
+            // 
+            statusStrip1.Items.AddRange(new ToolStripItem[] { toolStripStatusLabelFile });
+            statusStrip1.Location = new Point(0, 727);
+            statusStrip1.Name = "statusStrip1";
+            statusStrip1.Size = new Size(1026, 22);
+            statusStrip1.TabIndex = 4;
+            statusStrip1.Text = "statusStrip1";
+            // 
+            // toolStripStatusLabelFile
+            // 
+            toolStripStatusLabelFile.Name = "toolStripStatusLabelFile";
+            toolStripStatusLabelFile.Size = new Size(118, 17);
+            toolStripStatusLabelFile.Text = "toolStripStatusLabel1";
+            // 
             // FormStorageLogs
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1026, 727);
+            ClientSize = new Size(1026, 749);
+            Controls.Add(statusStrip1);
             Controls.Add(labelTextSize);
             Controls.Add(trackBarTextSize);
             Controls.Add(buttonClose);
@@ -94,6 +111,8 @@
             Text = "Server Monitor.";
             Load += FormStorageLogs_Load;
             ((System.ComponentModel.ISupportInitialize)trackBarTextSize).EndInit();
+            statusStrip1.ResumeLayout(false);
+            statusStrip1.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -104,5 +123,7 @@
         private Button buttonClose;
         private TrackBar trackBarTextSize;
         private Label labelTextSize;
+        private StatusStrip statusStrip1;
+        private ToolStripStatusLabel toolStripStatusLabelFile;
     }
 }

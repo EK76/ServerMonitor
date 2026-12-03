@@ -21,7 +21,7 @@ config = {
   'database':'serverstatus' 
 }
 
-broker = "192.168.0.153"  
+broker = "Filestorage"  
 topic = "tempdata"
 
 client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2)
@@ -77,39 +77,36 @@ def cleanup(signum, frame):
 
 signal.signal(signal.SIGTERM, cleanup)
 signal.signal(signal.SIGINT, cleanup)
-
-serial = i2c(port=1, address=0x3C)
-device = sh1106(serial, width=128, height=64, rotate=2)
-lastrunhour = None
-count = 0
-count2 = 0
-checkdb = True
-print("Temperature monitoring.")
-while True:
-  cputemp = round(cpustatus(),1)
-  hdtemp = round(hdstatus(),1)
-  now = datetime.datetime.now()
- # if now.minute == 0 and now.hour != lastrunhour:
-  if count2 == 30:
-    print(f"Count {count2}");
-    checkdb = addrecord(checkdb)       
-    lastrunhour = now.hour  
-    count2 = 0
-
-  if count == 10:
-    payload = {
-      "CPU temp": cputemp,
-      "HD temp": hdtemp
-    }
-    showdate = now.strftime("%d-%m-%Y %H:%M")
-    client.publish(topic, f"{showdate} CPU temp: {cputemp} °C | HD temp: {hdtemp} °C")
-    if checkdb == True:
-      oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","","")
-      print(f"Count: {count}")
-    else:
-      oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","Database error","")
-      print(f"Count: {count}")
-    count = 0
-  time.sleep(1)
-  count = count + 1
-  count2 = count2 + 1
+try:
+  serial = i2c(port=1, address=0x3C)
+  device = sh1106(serial, width=128, height=64, rotate=2)
+  lastrunhour = None
+  count = 0
+  checkdb = True
+  print("Temperature monitoring.")
+  while True:
+    cputemp = round(cpustatus(),1)
+    hdtemp = round(hdstatus(),1)
+    now = datetime.datetime.now()
+    if now.minute == 0 and now.hour != lastrunhour:
+      checkdb = addrecord(checkdb)       
+      lastrunhour = now.hour  
+     
+    if count == 10:
+      payload = {
+        "CPU temp": cputemp,
+        "HD temp": hdtemp
+      }
+      showdate = now.strftime("%d-%m-%Y %H:%M")
+      client.publish(topic, f"{showdate} CPU temp: {cputemp} °C | HD temp: {hdtemp} °C")
+      if checkdb == True:
+        oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","","")
+        print(f"Count: {count}")
+      else:
+        oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","Database error","")
+        print(f"Count: {count}")
+      count = 0
+    time.sleep(1)
+    count = count + 1
+except KeyboardInterrupt:
+    print("Exit!")  
