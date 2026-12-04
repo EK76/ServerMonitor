@@ -199,7 +199,7 @@ namespace ServerMonitor
         {
             int selectedIndex = (int)((ToolStripMenuItem)sender).Tag;
             selectedLogFile = addFiles[selectedIndex];
-            FormStorageLogs logForm = new FormStorageLogs();
+            StorageLogs logForm = new StorageLogs();
             logForm.ShowDialog();
 
         }

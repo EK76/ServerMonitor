@@ -44,13 +44,20 @@ namespace ServerMonitor
 
             chosenTable = listBoxTables.SelectedItem.ToString();
             buttonDelete.Enabled = listBoxTables.SelectedItems.Count > 0;
-            checkString = "select count(*) as 'showrows' from " + chosenTable;
-            conn.Open();
-            MySqlCommand command = new MySqlCommand(checkString, conn);
-            MySqlDataReader reader = command.ExecuteReader();
-            reader.Read();
-            labelNumbers.Text = "Numbers of rows: " + reader.GetInt32("showrows");
-            conn.Close();
+            if (listBoxTables.SelectedItems.Count == 1)
+            {
+              checkString = "select count(*) as 'showrows' from " + chosenTable;
+              conn.Open();
+              MySqlCommand command = new MySqlCommand(checkString, conn);
+              MySqlDataReader reader = command.ExecuteReader();
+              reader.Read();
+              labelNumbers.Text = "Numbers of rows: " + reader.GetInt32("showrows");
+              conn.Close();
+            }   
+            else
+            {
+                labelNumbers.Text = "Numbers of rows: ";
+            }
         }
 
         private void buttonDelete_Click(object sender, EventArgs e)
