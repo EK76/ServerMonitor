@@ -29,10 +29,10 @@
         private void InitializeComponent()
         {
             components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FormMain));
             menuStrip1 = new MenuStrip();
             fileToolStripMenuItem = new ToolStripMenuItem();
@@ -42,7 +42,6 @@
             toolStripMenuItem1 = new ToolStripMenuItem();
             defaultToolStripMenuItem = new ToolStripMenuItem();
             chooseDayToolStripMenuItem = new ToolStripMenuItem();
-            chooseDaytoolStripComboBox = new ToolStripComboBox();
             viewLogsToolStripMenuItem = new ToolStripMenuItem();
             logsToolStripMenuItem = new ToolStripMenuItem();
             storageBackupsToolStripMenuItem = new ToolStripMenuItem();
@@ -121,42 +120,36 @@
             // 
             defaultToolStripMenuItem.Enabled = false;
             defaultToolStripMenuItem.Name = "defaultToolStripMenuItem";
-            defaultToolStripMenuItem.Size = new Size(137, 22);
+            defaultToolStripMenuItem.Size = new Size(180, 22);
             defaultToolStripMenuItem.Text = "Default";
             defaultToolStripMenuItem.Click += defaultToolStripMenuItem_Click;
             // 
             // chooseDayToolStripMenuItem
             // 
-            chooseDayToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { chooseDaytoolStripComboBox });
             chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(137, 22);
+            chooseDayToolStripMenuItem.Size = new Size(180, 22);
             chooseDayToolStripMenuItem.Text = "Choose Day";
-            // 
-            // chooseDaytoolStripComboBox
-            // 
-            chooseDaytoolStripComboBox.Name = "chooseDaytoolStripComboBox";
-            chooseDaytoolStripComboBox.Size = new Size(121, 23);
-            chooseDaytoolStripComboBox.SelectedIndexChanged += chooseDaytoolStripComboBox_SelectedIndexChanged;
+            chooseDayToolStripMenuItem.SelectedChanged += chooseDayToolStripMenuItem_SelectedChanged;
             // 
             // viewLogsToolStripMenuItem
             // 
             viewLogsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logsToolStripMenuItem, storageBackupsToolStripMenuItem });
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
-            viewLogsToolStripMenuItem.Size = new Size(137, 22);
+            viewLogsToolStripMenuItem.Size = new Size(180, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
             viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
             // 
             // logsToolStripMenuItem
             // 
             logsToolStripMenuItem.Name = "logsToolStripMenuItem";
-            logsToolStripMenuItem.Size = new Size(161, 22);
+            logsToolStripMenuItem.Size = new Size(180, 22);
             logsToolStripMenuItem.Text = "Logs";
             logsToolStripMenuItem.Click += logsToolStripMenuItem_Click;
             // 
             // storageBackupsToolStripMenuItem
             // 
             storageBackupsToolStripMenuItem.Name = "storageBackupsToolStripMenuItem";
-            storageBackupsToolStripMenuItem.Size = new Size(161, 22);
+            storageBackupsToolStripMenuItem.Size = new Size(180, 22);
             storageBackupsToolStripMenuItem.Text = "Storage Backups";
             storageBackupsToolStripMenuItem.SelectedChanged += storageBackupsToolStripMenuItem_SelectedChanged;
             // 
@@ -266,26 +259,26 @@
             // 
             // chartTempView
             // 
-            chartArea2.Name = "ChartArea1";
-            chartTempView.ChartAreas.Add(chartArea2);
-            legend2.Name = "Legend1";
-            chartTempView.Legends.Add(legend2);
+            chartArea1.Name = "ChartArea1";
+            chartTempView.ChartAreas.Add(chartArea1);
+            legend1.Name = "Legend1";
+            chartTempView.Legends.Add(legend1);
             chartTempView.Location = new Point(0, 109);
             chartTempView.Name = "chartTempView";
-            series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series3.Legend = "Legend1";
-            series3.MarkerSize = 8;
-            series3.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series3.Name = "CPU temp";
-            series4.ChartArea = "ChartArea1";
-            series4.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
-            series4.Legend = "Legend1";
-            series4.MarkerSize = 8;
-            series4.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
-            series4.Name = "HD temp";
-            chartTempView.Series.Add(series3);
-            chartTempView.Series.Add(series4);
+            series1.ChartArea = "ChartArea1";
+            series1.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series1.Legend = "Legend1";
+            series1.MarkerSize = 8;
+            series1.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
+            series1.Name = "CPU temp";
+            series2.ChartArea = "ChartArea1";
+            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Spline;
+            series2.Legend = "Legend1";
+            series2.MarkerSize = 8;
+            series2.MarkerStyle = System.Windows.Forms.DataVisualization.Charting.MarkerStyle.Circle;
+            series2.Name = "HD temp";
+            chartTempView.Series.Add(series1);
+            chartTempView.Series.Add(series2);
             chartTempView.Size = new Size(1173, 702);
             chartTempView.TabIndex = 3;
             chartTempView.Text = "chart1";
@@ -399,7 +392,6 @@
         private ToolStripMenuItem chooseDayToolStripMenuItem;
         private ToolStripMenuItem systemInfoToolStripMenuItem;
         private NotifyIcon notifyIcon1;
-        private ToolStripComboBox chooseDaytoolStripComboBox;
         private Label labelShowValue;
         private ToolStripMenuItem viewLogsToolStripMenuItem;
         private ToolStripMenuItem rebootServerToolStripMenuItem;

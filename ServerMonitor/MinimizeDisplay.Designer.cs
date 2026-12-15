@@ -132,6 +132,7 @@
             MinimizeBox = false;
             Name = "FormMinimizeDisplay";
             ShowIcon = false;
+            ShowInTaskbar = false;
             Text = "Server Monitor";
             Load += FormMinimizeDisplay_Load;
             menuStrip1.ResumeLayout(false);

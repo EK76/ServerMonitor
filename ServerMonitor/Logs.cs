@@ -36,7 +36,7 @@ namespace ServerMonitor
             while (reader.Read())
             {
                 checkColor = reader.GetInt32("infocode");
-                listViewLogs.Items.Add(reader.GetString("logtext") + " | " + reader.GetDateTime("datecreated").ToString());
+                listViewLogs.Items.Add(new ListViewItem(new string[] { reader.GetString("logtext").ToString(), reader.GetDateTime("datecreated").ToString("dd-MM-yyyy HH:mm") }));
                 if (checkColor == 0)
                 {                   
                   listViewLogs.Items[indexStatus].ForeColor = Color.Black;

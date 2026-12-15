@@ -53,8 +53,8 @@ namespace ServerMonitor
                     {
                         FormMinimizeDisplay.Instance.Temperature = message;
                     }
-                   message = message.Substring(10);
-                   notifyIcon1.Text = message;
+                    message = message.Substring(10);
+                    notifyIcon1.Text = message;
 
                 });
 
@@ -79,6 +79,9 @@ namespace ServerMonitor
             hdvalues.Clear();
             datevalues.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
+            Clipboard.SetText(checkString);
+
+           // MessageBox.Show(checkString);
             conn.Open();
             MySqlCommand command2 = new MySqlCommand(checkString, conn);
             MySqlDataReader reader2 = command2.ExecuteReader();
@@ -127,16 +130,16 @@ namespace ServerMonitor
 
         void showDate(string checkString2)
         {
-            chooseDaytoolStripComboBox.Items.Clear();
-            MySqlConnection conn = new MySqlConnection(connString);
-            conn.Open();
-            MySqlCommand command = new MySqlCommand(checkString2, conn);
-            MySqlDataReader reader = command.ExecuteReader();
-            while (reader.Read())
-            {
-                chooseDaytoolStripComboBox.Items.Add(reader.GetDateTime("showdate").ToString("yyyy-MM-dd"));
-            }
-            conn.Close();
+
+            /*    MySqlConnection conn = new MySqlConnection(connString);
+                conn.Open();
+                MySqlCommand command = new MySqlCommand(checkString2, conn);
+                MySqlDataReader reader = command.ExecuteReader();
+                while (reader.Read())
+                {
+                    chooseDaytoolStripComboBox.Items.Add(reader.GetDateTime("showdate").ToString("yyyy-MM-dd"));
+                }
+                conn.Close();*/
         }
 
         void addMenuTables()
@@ -186,10 +189,53 @@ namespace ServerMonitor
                 index++;
             }
         }
+
+        void addMenuTables3()
+        {
+            DateTime convertDay;
+            string convertDay2;
+            showTable(checkString);
+            checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
+            showDate(checkString2);
+            defaultToolStripMenuItem.Enabled = true;
+
+            conn.Open();
+            MySqlCommand command = new MySqlCommand(checkString2, conn);
+            MySqlDataReader reader = command.ExecuteReader();
+            addMenus.Clear();
+            chooseDayToolStripMenuItem.DropDownItems.Clear();
+            while (reader.Read())
+            {
+                addMenus.Add(reader.GetDateTime("showdate").ToString("yyyy-MM-dd"));
+            }
+            conn.Close();
+
+            foreach (var tableName in addMenus)
+            {
+                ToolStripMenuItem item = new ToolStripMenuItem(tableName);
+                item.Click += TableMenu3_Click;
+                chooseDayToolStripMenuItem.DropDownItems.Add(item);
+            }
+        }
+
         private void TableMenu_Click(object sender, EventArgs e)
         {
+            string selectedDate = ((ToolStripMenuItem)sender).Text;
+            DateTime convertDay;
+            string convertDay2;
+            convertDay = DateTime.Parse(selectedDate);
+            convertDay2 = convertDay.ToString("yyyy-MM-dd");
+            checkString = "select * from statusinfo where datecreated like '%" + convertDay2 + "%'";
+            labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + " is choosen.";
+            showTable(checkString);
+            labelShowValue.Text = "Table " + selectedDate + " is choosen.";
+            defaultToolStripMenuItem.Enabled = true;
+        }
+
+        private void TableMenu3_Click(object sender, EventArgs e)
+        {
             string selectedTable = ((ToolStripMenuItem)sender).Text;
-            checkString = "select * from " + selectedTable;
+            checkString = "select * from statusinfo where datecreated like '%" + selectedTable + "%'";
             showTable(checkString);
             labelShowValue.Text = "Table " + selectedTable + " is choosen.";
             defaultToolStripMenuItem.Enabled = true;
@@ -201,7 +247,6 @@ namespace ServerMonitor
             selectedLogFile = addFiles[selectedIndex];
             StorageLogs logForm = new StorageLogs();
             logForm.ShowDialog();
-
         }
         private void exitToolStripMenuItem_Click(object sender, EventArgs e)
         {
@@ -282,6 +327,7 @@ namespace ServerMonitor
             Show();
             this.WindowState = FormWindowState.Normal;
             notifyIcon1.Visible = false;
+            this.ShowInTaskbar = true;
             FormMinimizeDisplay minimizeDisplay = Application.OpenForms.OfType<FormMinimizeDisplay>().FirstOrDefault();
             if (minimizeDisplay != null && !minimizeDisplay.IsDisposed)
             {
@@ -294,22 +340,7 @@ namespace ServerMonitor
             checkString = "select * from (select * from statusinfo order by datecreated desc limit 24) as sub order by datecreated asc;";
             showTable(checkString);
             labelShowValue.Text = "The default is choosen.";
-            chooseDaytoolStripComboBox.Text = "";
             defaultToolStripMenuItem.Enabled = false;
-        }
-
-        private void chooseDaytoolStripComboBox_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            DateTime convertDay;
-            string convertDay2;
-            convertDay = DateTime.Parse(chooseDaytoolStripComboBox.Text);
-            convertDay2 = convertDay.ToString("yyyy-MM-dd");
-            checkString = "select * from statusinfo where datecreated like '%" + convertDay2 + "%'";
-            labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + " is choosen.";
-            showTable(checkString);
-            checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
-            showDate(checkString2);
-            defaultToolStripMenuItem.Enabled = true;
         }
 
         private void openTabletoolStripMenuItem_SelectedChanged(object sender, EventArgs e)
@@ -452,6 +483,11 @@ namespace ServerMonitor
         {
             FormMinimizeDisplay minimizeDisplay = new FormMinimizeDisplay();
             minimizeDisplay.Show();
+        }
+
+        private void chooseDayToolStripMenuItem_SelectedChanged(object sender, EventArgs e)
+        {
+            addMenuTables3();
         }
     }
 }
