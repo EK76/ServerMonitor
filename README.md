@@ -15,6 +15,8 @@ sudo apt install smartmontools
 ```
 To read the CPU temperature, use the data from the /sys/class/thermal/thermal_zone0/temp file with help of commando cat.
 
+### MQTT
+
 MQTT (Message Queuing Telemetry Transport)
 It is a lightweight, publish-subscribe network protocol designed for machine-to-machine (M2M) communication and the Internet of Things (IoT). 
 It is ideal for low-bandwidth, high-latency, or unreliable networks, making it the standard for connecting remote devices, sensors, 
@@ -35,6 +37,12 @@ Optionally if you wan't that the Mosquitto service starts automatically when dev
 ```
 sudo systemctl enable mosquitto
 ```
+### Python MQTT library installation.
+This project uses the Paho MQTT library for MQTT communication.
+```
+pip install paho-mqtt
+```
+
 These two lines are included in the Python script to send MQTT messages to other devices.
 ```
 broker = "192.168.0.153"
