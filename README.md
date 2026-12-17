@@ -42,10 +42,9 @@ This project uses the Paho MQTT library for MQTT communication.
 ```
 pip install paho-mqtt
 ```
-
 These two lines are included in the Python script to send MQTT messages to other devices.
 ```
-broker = "192.168.0.153"
+broker = "Filestorage"
 topic = "tempdata"
 ```
 The Visual Studio C# application subscribes to MQTT topics and receives messages sent by Raspberry PI 5 device.
