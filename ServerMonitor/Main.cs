@@ -4,6 +4,7 @@ using MQTTnet;
 using MySql.Data.MySqlClient;
 using MySqlX.XDevAPI.Common;
 using MySqlX.XDevAPI.Relational;
+using Sensordevice;
 using System.Diagnostics;
 using System.Net;
 using System.Text;
@@ -80,8 +81,7 @@ namespace ServerMonitor
             datevalues.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
             Clipboard.SetText(checkString);
-
-           // MessageBox.Show(checkString);
+  
             conn.Open();
             MySqlCommand command2 = new MySqlCommand(checkString, conn);
             MySqlDataReader reader2 = command2.ExecuteReader();
@@ -126,6 +126,7 @@ namespace ServerMonitor
             labelMedium.Text = "Medium value CPU temp: " + Math.Round(cpuvalues.Average(), 1) + " °C HD temp: " + Math.Round(hdvalues.Average(), 1) + " °C";
             labelMin.Text = "Min value CPU temp: " + cpuvalues.Min() + " °C HD temp: " + hdvalues.Min() + " °C";
             labelMax.Text = "Max value: CPU temp: " + cpuvalues.Max() + " °C HD temp: " + hdvalues.Min() + " °C";
+            labelDate.Text = "Start date: " + datevalues.First() + " End date: " + datevalues.Last();
         }
 
         void showDate(string checkString2)
@@ -228,7 +229,7 @@ namespace ServerMonitor
             checkString = "select * from statusinfo where datecreated like '%" + convertDay2 + "%'";
             labelShowValue.Text = "The date " + convertDay.ToString("dd-MM-yyyy") + " is choosen.";
             showTable(checkString);
-            labelShowValue.Text = "Table " + selectedDate + " is choosen.";
+            //labelShowValue.Text = "Table " + selectedDate + " is choosen.";
             defaultToolStripMenuItem.Enabled = true;
         }
 
@@ -237,8 +238,9 @@ namespace ServerMonitor
             string selectedTable = ((ToolStripMenuItem)sender).Text;
             checkString = "select * from statusinfo where datecreated like '%" + selectedTable + "%'";
             showTable(checkString);
-            labelShowValue.Text = "Table " + selectedTable + " is choosen.";
+            labelShowValue.Text = "The date " + selectedTable + " is choosen.";
             defaultToolStripMenuItem.Enabled = true;
+            labelDate.Visible = false;
         }
 
         private void LogFileClick(object sender, EventArgs e)
@@ -318,8 +320,8 @@ namespace ServerMonitor
             {
                 Hide();
                 notifyIcon1.Visible = true;
-                FormMinimizeDisplay minimizeDisplay = new FormMinimizeDisplay();
-                minimizeDisplay.Show();
+                FormWeatherData weatherData = new FormWeatherData();
+                weatherData.Show();
             }
         }
         private void notifyIcon1_Click(object sender, EventArgs e)
@@ -328,10 +330,10 @@ namespace ServerMonitor
             this.WindowState = FormWindowState.Normal;
             notifyIcon1.Visible = false;
             this.ShowInTaskbar = true;
-            FormMinimizeDisplay minimizeDisplay = Application.OpenForms.OfType<FormMinimizeDisplay>().FirstOrDefault();
-            if (minimizeDisplay != null && !minimizeDisplay.IsDisposed)
+            FormWeatherData weatherData = Application.OpenForms.OfType<FormWeatherData>().FirstOrDefault();
+            if (weatherData != null && !weatherData.IsDisposed)
             {
-                minimizeDisplay.Close();
+                weatherData.Close();
             }
         }
 
@@ -341,17 +343,13 @@ namespace ServerMonitor
             showTable(checkString);
             labelShowValue.Text = "The default is choosen.";
             defaultToolStripMenuItem.Enabled = false;
+            labelDate.Visible = true;
         }
 
         private void openTabletoolStripMenuItem_SelectedChanged(object sender, EventArgs e)
         {
             addMenuTables();
         }
-        private void viewLogsToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void clearLogsToolStripMenuItem_Click(object sender, EventArgs e)
         {
             DialogResult dialogResult = MessageBox.Show("Are you sure that you want to clear the system logs", "File Storage", MessageBoxButtons.YesNo);
@@ -375,7 +373,7 @@ namespace ServerMonitor
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
                     startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh admin@filestorage sudo reboot";
+                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/serverreboot.sh";
                     startInfo.WindowStyle = ProcessWindowStyle.Normal;
 
                     using (Process process = new Process())
@@ -401,7 +399,7 @@ namespace ServerMonitor
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
                     startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh admin@filestorage sudo shutdown now";
+                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/servershutdown.sh";
                     startInfo.WindowStyle = ProcessWindowStyle.Normal;
 
                     using (Process process = new Process())
@@ -427,7 +425,7 @@ namespace ServerMonitor
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
                     startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh admin@filestorage sudo systemctl restart temperaturestatus.service";
+                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/serverrestart.sh";
                     startInfo.WindowStyle = ProcessWindowStyle.Hidden;
 
                     using (Process process = new Process())

@@ -67,6 +67,7 @@
             labelMax = new Label();
             labelMedium = new Label();
             labelTempshow = new Label();
+            labelDate = new Label();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartTempView).BeginInit();
             SuspendLayout();
@@ -137,19 +138,18 @@
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
             viewLogsToolStripMenuItem.Size = new Size(180, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
-            viewLogsToolStripMenuItem.Click += viewLogsToolStripMenuItem_Click;
             // 
             // logsToolStripMenuItem
             // 
             logsToolStripMenuItem.Name = "logsToolStripMenuItem";
-            logsToolStripMenuItem.Size = new Size(180, 22);
+            logsToolStripMenuItem.Size = new Size(161, 22);
             logsToolStripMenuItem.Text = "Logs";
             logsToolStripMenuItem.Click += logsToolStripMenuItem_Click;
             // 
             // storageBackupsToolStripMenuItem
             // 
             storageBackupsToolStripMenuItem.Name = "storageBackupsToolStripMenuItem";
-            storageBackupsToolStripMenuItem.Size = new Size(180, 22);
+            storageBackupsToolStripMenuItem.Size = new Size(161, 22);
             storageBackupsToolStripMenuItem.Text = "Storage Backups";
             storageBackupsToolStripMenuItem.SelectedChanged += storageBackupsToolStripMenuItem_SelectedChanged;
             // 
@@ -296,7 +296,7 @@
             // labelShowValue
             // 
             labelShowValue.AutoSize = true;
-            labelShowValue.Location = new Point(1046, 62);
+            labelShowValue.Location = new Point(742, 59);
             labelShowValue.Name = "labelShowValue";
             labelShowValue.Size = new Size(127, 17);
             labelShowValue.TabIndex = 4;
@@ -341,11 +341,21 @@
             labelTempshow.TabIndex = 8;
             labelTempshow.Text = "Display temperature status,";
             // 
+            // labelDate
+            // 
+            labelDate.AutoSize = true;
+            labelDate.Location = new Point(744, 83);
+            labelDate.Name = "labelDate";
+            labelDate.Size = new Size(45, 17);
+            labelDate.TabIndex = 9;
+            labelDate.Text = "label1";
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1533, 814);
+            Controls.Add(labelDate);
             Controls.Add(labelTempshow);
             Controls.Add(labelMedium);
             Controls.Add(labelMax);
@@ -405,5 +415,6 @@
         private ToolStripMenuItem logsToolStripMenuItem;
         private ToolStripMenuItem storageBackupsToolStripMenuItem;
         private Label labelTempshow;
+        private Label labelDate;
     }
 }

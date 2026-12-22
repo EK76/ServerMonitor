@@ -82,7 +82,7 @@ namespace ServerMonitor
                 buttonUpdate.Enabled = false;
                 ProcessStartInfo startInfo = new ProcessStartInfo();
                 startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh admin@filestorage sudo /home/admin/servermonitor/updatesystem.sh & pause";
+                startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/updatesystem.sh & pause";
                 startInfo.WindowStyle = ProcessWindowStyle.Normal;
 
                 using (Process process = new Process())
