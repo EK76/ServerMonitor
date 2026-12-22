@@ -33,14 +33,18 @@ def cpustatus():
 
 def hdstatus():
     result = subprocess.run(
-        ["sudo","smartctl", "-a", "/dev/nvme0n1"],
+        ["sudo", "-n", "/usr/sbin/smartctl", "-a", "/dev/nvme0n1"],
         capture_output=True,
         text=True
     )
 
+    if result.stderr:
+        print(f"smartctl message: {result.stderr.strip()}")
     match = re.search(r"Temperature:\s+(\d+)", result.stdout)
+
     if match:
         return int(match.group(1))
+    print("Error: Could not read NVMe temperature")
     return None
 
 def addrecord(checkdb):
@@ -52,6 +56,11 @@ def addrecord(checkdb):
       query = "insert into statusinfo(cputemp, hdtemp) VALUES (%s, %s)"
       cursor.execute(query, (cputemp, hdtemp))
       connection.commit()
+
+      query = "delete from statusinfo where id not in (select id from(select id from statusinfo order by id desc limit 168 )info)"
+      cursor.execute(query)
+      connection.commit()
+
       connection.close()
     except mysql.connector.Error as e:
       checkdb = False
@@ -59,7 +68,7 @@ def addrecord(checkdb):
     return checkdb
 
 def oledinfo(row1, row2, row3, row4):
-  row4 = now.strftime("%d-%m-%Y  %H:%M")
+  row1 = now.strftime("%d-%m-%Y  %H:%M")
   with canvas(device) as draw:
     draw.rectangle(device.bounding_box, outline="white", fill="black")
     draw.text((5, 10), row1, fill="white")
@@ -98,12 +107,13 @@ try:
         "HD temp": hdtemp
       }
       showdate = now.strftime("%d-%m-%Y %H:%M")
-      client.publish(topic, f"{showdate} CPU temp: {cputemp} °C | HD temp: {hdtemp} °C")
       if checkdb == True:
-        oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","","")
+        client.publish(topic, f"{showdate} CPU temp: {cputemp} °C | HD temp: {hdtemp} °C")
+        oledinfo(f"",f"CPU temp: {cputemp} C",f"HD temp: {hdtemp} C",f"")
         print(f"Count: {count}")
       else:
-        oledinfo(f"CPU temp: {cputemp}", f"HD temp: {hdtemp}","Database error","")
+        client.publish(topic, f"Read error temperature data")
+        oledinfo(f"",f"CPU temp: {cputemp} C",f"HD temp: {hdtemp} C",f"Database error")
         print(f"Count: {count}")
       count = 0
     time.sleep(1)
