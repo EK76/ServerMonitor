@@ -68,6 +68,8 @@
             labelMedium = new Label();
             labelTempshow = new Label();
             labelDate = new Label();
+            labelShowIP = new Label();
+            refreshFilestorageServerIPAdressToolStripMenuItem = new ToolStripMenuItem();
             menuStrip1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)chartTempView).BeginInit();
             SuspendLayout();
@@ -112,7 +114,7 @@
             // 
             // toolStripMenuItem1
             // 
-            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { defaultToolStripMenuItem, chooseDayToolStripMenuItem, viewLogsToolStripMenuItem });
+            toolStripMenuItem1.DropDownItems.AddRange(new ToolStripItem[] { defaultToolStripMenuItem, chooseDayToolStripMenuItem, viewLogsToolStripMenuItem, refreshFilestorageServerIPAdressToolStripMenuItem });
             toolStripMenuItem1.Name = "toolStripMenuItem1";
             toolStripMenuItem1.Size = new Size(44, 20);
             toolStripMenuItem1.Text = "View";
@@ -121,14 +123,14 @@
             // 
             defaultToolStripMenuItem.Enabled = false;
             defaultToolStripMenuItem.Name = "defaultToolStripMenuItem";
-            defaultToolStripMenuItem.Size = new Size(180, 22);
+            defaultToolStripMenuItem.Size = new Size(257, 22);
             defaultToolStripMenuItem.Text = "Default";
             defaultToolStripMenuItem.Click += defaultToolStripMenuItem_Click;
             // 
             // chooseDayToolStripMenuItem
             // 
             chooseDayToolStripMenuItem.Name = "chooseDayToolStripMenuItem";
-            chooseDayToolStripMenuItem.Size = new Size(180, 22);
+            chooseDayToolStripMenuItem.Size = new Size(257, 22);
             chooseDayToolStripMenuItem.Text = "Choose Day";
             chooseDayToolStripMenuItem.SelectedChanged += chooseDayToolStripMenuItem_SelectedChanged;
             // 
@@ -136,7 +138,7 @@
             // 
             viewLogsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { logsToolStripMenuItem, storageBackupsToolStripMenuItem });
             viewLogsToolStripMenuItem.Name = "viewLogsToolStripMenuItem";
-            viewLogsToolStripMenuItem.Size = new Size(180, 22);
+            viewLogsToolStripMenuItem.Size = new Size(257, 22);
             viewLogsToolStripMenuItem.Text = "View Logs";
             // 
             // logsToolStripMenuItem
@@ -251,7 +253,7 @@
             // 
             labelStatus.AutoSize = true;
             labelStatus.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            labelStatus.Location = new Point(12, 59);
+            labelStatus.Location = new Point(12, 43);
             labelStatus.Name = "labelStatus";
             labelStatus.Size = new Size(126, 21);
             labelStatus.TabIndex = 1;
@@ -350,11 +352,28 @@
             labelDate.TabIndex = 9;
             labelDate.Text = "label1";
             // 
+            // labelShowIP
+            // 
+            labelShowIP.AutoSize = true;
+            labelShowIP.Location = new Point(15, 76);
+            labelShowIP.Name = "labelShowIP";
+            labelShowIP.Size = new Size(45, 17);
+            labelShowIP.TabIndex = 10;
+            labelShowIP.Text = "label1";
+            // 
+            // refreshFilestorageServerIPAdressToolStripMenuItem
+            // 
+            refreshFilestorageServerIPAdressToolStripMenuItem.Name = "refreshFilestorageServerIPAdressToolStripMenuItem";
+            refreshFilestorageServerIPAdressToolStripMenuItem.Size = new Size(257, 22);
+            refreshFilestorageServerIPAdressToolStripMenuItem.Text = "Refresh Filestorage Server IP adress";
+            refreshFilestorageServerIPAdressToolStripMenuItem.Click += refreshFilestorageServerIPAdressToolStripMenuItem_Click;
+            // 
             // FormMain
             // 
             AutoScaleDimensions = new SizeF(8F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1533, 814);
+            Controls.Add(labelShowIP);
             Controls.Add(labelDate);
             Controls.Add(labelTempshow);
             Controls.Add(labelMedium);
@@ -416,5 +435,7 @@
         private ToolStripMenuItem storageBackupsToolStripMenuItem;
         private Label labelTempshow;
         private Label labelDate;
+        private Label labelShowIP;
+        private ToolStripMenuItem refreshFilestorageServerIPAdressToolStripMenuItem;
     }
 }

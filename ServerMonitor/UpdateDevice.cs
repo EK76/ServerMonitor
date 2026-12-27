@@ -33,8 +33,8 @@ namespace ServerMonitor
                 pictureBoxStatus.BorderStyle = BorderStyle.None;
                 pictureBoxStatus.Image = Image.FromFile("Pictures\\green.png");
                 ProcessStartInfo startInfo = new ProcessStartInfo();
-                startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh admin@filestorage /home/admin/servermonitor/checkupdates.sh";
+                startInfo.FileName = "ssh.exe";
+                startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 5";
                 startInfo.WindowStyle = ProcessWindowStyle.Hidden;
                 startInfo.UseShellExecute = false;
                 startInfo.RedirectStandardOutput = true;
@@ -81,9 +81,12 @@ namespace ServerMonitor
                 labelUpdate.Text = "Filestorage's operating system \n is being updated with latest version.";
                 buttonUpdate.Enabled = false;
                 ProcessStartInfo startInfo = new ProcessStartInfo();
-                startInfo.FileName = "cmd.exe";
-                startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/updatesystem.sh & pause";
-                startInfo.WindowStyle = ProcessWindowStyle.Normal;
+                startInfo.FileName = "ssh.exe";
+                startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 6";
+                startInfo.UseShellExecute = false;
+                startInfo.RedirectStandardOutput = true;
+                startInfo.RedirectStandardError = true;
+                startInfo.CreateNoWindow = true;
 
                 using (Process process = new Process())
                 {

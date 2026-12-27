@@ -81,7 +81,7 @@ namespace ServerMonitor
             datevalues.Clear();
             MySqlConnection conn = new MySqlConnection(connString);
             Clipboard.SetText(checkString);
-  
+
             conn.Open();
             MySqlCommand command2 = new MySqlCommand(checkString, conn);
             MySqlDataReader reader2 = command2.ExecuteReader();
@@ -129,6 +129,27 @@ namespace ServerMonitor
             labelDate.Text = "Start date: " + datevalues.First() + " End date: " + datevalues.Last();
         }
 
+        void showIP()
+        {
+            string ipdress;
+            ProcessStartInfo startInfo = new ProcessStartInfo();
+            startInfo.FileName = "ssh.exe";
+            startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 7";
+            startInfo.UseShellExecute = false;
+            startInfo.RedirectStandardOutput = true;
+            startInfo.RedirectStandardError = true;
+            startInfo.CreateNoWindow = true;
+
+            using (Process process = new Process())
+            {
+                process.StartInfo = startInfo;
+                process.Start();
+                ipdress = process.StandardOutput.ReadToEnd();
+                process.WaitForExit();
+            }
+            ipdress = ipdress.Substring(0, 13);
+            labelShowIP.Text = "Filestorage's IP address: " + ipdress;
+        }
         void showDate(string checkString2)
         {
 
@@ -268,6 +289,7 @@ namespace ServerMonitor
             checkString2 = "select date(datecreated) as 'showdate' from statusinfo group by date(datecreated) having count(*) > 1;";
             showDate(checkString2);
             await StartMqttAsync();
+            showIP();
             //addMenuTables();
         }
 
@@ -372,9 +394,12 @@ namespace ServerMonitor
                 if (dialogResult == DialogResult.Yes)
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
-                    startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/serverreboot.sh";
-                    startInfo.WindowStyle = ProcessWindowStyle.Normal;
+                    startInfo.FileName = "ssh.exe";
+                    startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 2";
+                    startInfo.UseShellExecute = false;
+                    startInfo.RedirectStandardOutput = true;
+                    startInfo.RedirectStandardError = true;
+                    startInfo.CreateNoWindow = true;
 
                     using (Process process = new Process())
                     {
@@ -398,9 +423,12 @@ namespace ServerMonitor
                 if (dialogResult == DialogResult.Yes)
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
-                    startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/servershutdown.sh";
-                    startInfo.WindowStyle = ProcessWindowStyle.Normal;
+                    startInfo.FileName = "ssh.exe";
+                    startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 3";
+                    startInfo.UseShellExecute = false;
+                    startInfo.RedirectStandardOutput = true;
+                    startInfo.RedirectStandardError = true;
+                    startInfo.CreateNoWindow = true;
 
                     using (Process process = new Process())
                     {
@@ -424,9 +452,12 @@ namespace ServerMonitor
                 if (dialogResult == DialogResult.Yes)
                 {
                     ProcessStartInfo startInfo = new ProcessStartInfo();
-                    startInfo.FileName = "cmd.exe";
-                    startInfo.Arguments = "/C ssh -t admin@filestorage sudo /home/admin/servermonitor/serverrestart.sh";
-                    startInfo.WindowStyle = ProcessWindowStyle.Hidden;
+                    startInfo.FileName = "ssh.exe";
+                    startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 1";
+                    startInfo.UseShellExecute = false;
+                    startInfo.RedirectStandardOutput = true;
+                    startInfo.RedirectStandardError = true;
+                    startInfo.CreateNoWindow = true;
 
                     using (Process process = new Process())
                     {
@@ -486,6 +517,11 @@ namespace ServerMonitor
         private void chooseDayToolStripMenuItem_SelectedChanged(object sender, EventArgs e)
         {
             addMenuTables3();
+        }
+
+        private void refreshFilestorageServerIPAdressToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            showIP();
         }
     }
 }

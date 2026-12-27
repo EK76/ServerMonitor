@@ -9,6 +9,14 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="System\systeminfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="System\systeminfo.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Chart.js" Version="3.7.1" />
     <PackageReference Include="MQTTnet" Version="5.2.0.1603" />
     <PackageReference Include="MySql.Data" Version="26.10.0" />
