@@ -144,18 +144,58 @@ WantedBy=multi-user.target
 The MySQL password used by this project is stored in the etc/filestorage/filestorage.conf configuration file. Sensitive information, such as passwords, API keys, tokens, 
 and database credentials, should never be stored directly in source code. A recommended approach is to use environment variables or the password can be stored in a conf file which is the method used in this project. 
 
-The .temperaturestatus 
-service can also be controlled from the Visual Studio C# application. To allow the application to manage the service without prompting 
-for a sudo password put this line at bottom of /etc/sudoers file with the help of sudo visudo.
-```
-%sudo   ALL=(ALL:ALL) ALL
-```
-I have created two small Bash scripts on the Raspberry Pi 5 device that check and update the fileserver, checkupdates.sh and updatesystem.sh. 
-These scripts allow me to check for available updates and update the Raspberry Pi 5 device's operating system remotely from a Visual Studio C# application via an SSH connection. 
-These two Bash scripts can be found in the System folder of this GitHub project.
+## System management using C#
 
-- checkupdates.sh: This Bash script checks for available updates for the Raspberry Pi 5 operating system.
-- updatesystem.sh: This Bash script installs all available updates on the Raspberry Pi 5 operating system.
+I have created a small C# file named systeminfo.cs that allows certain server management tasks to be controlled or executed remotely from a Visual Studio C# application.
+The following tasks are supported:
+- Restart the temperaturestatus.service.
+- Reboot the server.
+- Shut down the server.
+- Retrieve system information.
+- Check whether operating system updates are available.
+- Install available operating system updates.
+- Retrieve the server's IP address.
+
+The systeminfo.cs file can be found in the System folder within this project.
+
+### Installing .NET on the server
+
+To use the C# file, you must first install .NET on the server by following these steps:
+```
+curl -sSL https://dot.net/v1/dotnet-install.sh -o dotnet-install.sh
+bash dotnet-install.sh --channel LTS
+echo 'export DOTNET_ROOT=$HOME/.dotnet' >> ~/.bashrc
+echo 'export PATH=$PATH:$HOME/.dotnet' >> ~/.bashrc
+source ~/.bashrc
+```
+### Configuring sudo permissions
+To allow the application to manage system services without prompting for a sudo password, and to allow smartmontools to retrieve information about the NVMe drive, you must configure the appropriate sudo permissions.
+Open the sudoers configuration file using:
+
+```
+sudo visudo
+```
+
+Add the following lines at the bottom of the /etc/sudoers file:
+```
+admin ALL=(root) NOPASSWD: /usr/sbin/smartctl -a /dev/nvme0n1
+admin ALL=(root) NOPASSWD: /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs
+```
+Security note: These rules grant passwordless execution of the specified commands. Make sure the C# file cannot be modified by unauthorized users. The second rule should also be reviewed to ensure it matches how the application is executed.
+
+### Executing server management tasks
+
+To execute different tasks defined in systeminfo.cs from the Visual Studio C# application, pass a number between 1 and 7 as a command-line argument.
+Each number corresponds to a specific server management task.
+For example, passing the number 5 instructs the application to check whether operating system updates are available.
+The following C# code demonstrates how to execute this task remotely using SSH:
+
+```
+startInfo.FileName = "ssh.exe";
+startInfo.Arguments = "admin@filestorage /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs 5";
+```
+This command connects to the server using SSH and executes the C# file with the argument 5.
+The application then checks whether operating system updates are available.
 
 To manage storage and database backups, I created two small Bash scripts:
 
