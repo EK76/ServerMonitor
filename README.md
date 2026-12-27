@@ -156,7 +156,7 @@ The following tasks are supported:
 - Install available operating system updates.
 - Retrieve the server's IP address.
 
-The systeminfo.cs file can be found in the System folder within this project.
+The systeminfo.cs file can be found in the System folder of this GitHub project.
 
 ### Installing .NET on the server
 
