@@ -176,10 +176,16 @@ Open the sudoers configuration file using:
 sudo visudo
 ```
 
-Add the following lines at the bottom of the /etc/sudoers file:
+Add the following lines to the bottom of the /etc/sudoers.d/servermonitor file after creating it.
 ```
+admin ALL=(root) NOPASSWD: /usr/bin/systemctl restart temperaturestatus.service
+admin ALL=(root) NOPASSWD: /usr/sbin/reboot
+admin ALL=(root) NOPASSWD: /usr/sbin/shutdown now
+admin ALL=(root) NOPASSWD: /usr/bin/apt-get update
+admin ALL=(root) NOPASSWD: /usr/bin/apt-get full-upgrade -y
 admin ALL=(root) NOPASSWD: /usr/sbin/smartctl -a /dev/nvme0n1
-admin ALL=(root) NOPASSWD: /home/admin/.dotnet/dotnet /home/admin/servermonitor/systeminfo.cs
+admin ALL=(root) NOPASSWD: /usr/sbin/smartctl -a /dev/sda
+admin ALL=(root) NOPASSWD: /usr/bin/rsync
 ```
 Security note: These rules grant passwordless execution of the specified commands. Make sure the C# file cannot be modified by unauthorized users. The second rule should also be reviewed to ensure it matches how the application is executed.
 
