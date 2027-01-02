@@ -170,10 +170,10 @@ source ~/.bashrc
 ```
 ### Configuring sudo permissions
 To allow the application to manage system services without prompting for a sudo password, and to allow smartmontools to retrieve information about the NVMe drive, you must configure the appropriate sudo permissions.
-Open the sudoers configuration file using:
+Create a sudoers configuration file using:
 
 ```
-sudo visudo
+sudo nano /etc/sudoers.d/servermonitor
 ```
 
 Add the following lines to the bottom of the /etc/sudoers.d/servermonitor file after creating it.
